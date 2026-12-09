@@ -50,7 +50,7 @@ abstract: >-
   the Swedish Heart-Lung Foundation (Hjärt-Lungfonden).
 license: EUPL-1.2
 version: "4.7"
-date-released: "2026-12-15"
+date-released: "2026-12-09"
 repository-code: "https://github.com/KIDS-ischemia/totalami"
 url: "https://kids-ischemia.github.io/totalami/"
 keywords:
