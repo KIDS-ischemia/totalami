@@ -1,5 +1,7 @@
 # TOTAL-AMI Registry Database
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25001754.svg)](https://doi.org/10.5281/zenodo.25001754)
+
 TOTAL-AMI is a Swedish research project on acute myocardial infarction. This repository holds the code that builds the project's analysis datasets from its linked registry delivery, with the code lists and the documentation. All heavy data processing runs out-of-memory via DuckDB reading Parquet files directly.
 
 **This repository contains no data, and TOTAL-AMI is not a data provider.** The registry data (from SWEDEHEART via Uppsala Clinical Research Center, the National Board of Health and Welfare, and Statistics Sweden) are personal data held by the project under its ethical approval, processed on a secure server and used only in the project's own studies. The project does not share data, run analyses for others or offer database services. The code is published so that the methods behind TOTAL-AMI studies can be read, checked and reused; researchers who need registry data for their own work apply to the registry holders. The tests run on small synthetic registries made up for the purpose.
@@ -270,7 +272,7 @@ Please cite the code when you use it (see below).
 
 ## Citing
 
-`CITATION.cff` gives the citation for the code, and GitHub shows it under "Cite this repository". In a paper, also give the release tag or commit that was used, so the analysis can be traced to the exact version of the code.
+`CITATION.cff` gives the citation for the code, and GitHub shows it under "Cite this repository". Each release is archived on Zenodo: [10.5281/zenodo.25001754](https://doi.org/10.5281/zenodo.25001754) always resolves to the latest version, and each version has its own DOI on that page (4.7: [10.5281/zenodo.25001755](https://doi.org/10.5281/zenodo.25001755)). In a paper, cite the DOI of the version that was used, so the analysis can be traced to the exact code.
 
 ## Funding
 

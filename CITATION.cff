@@ -49,6 +49,7 @@ abstract: >-
   project's methods can be read, checked and reused. TOTAL-AMI is funded by
   the Swedish Heart-Lung Foundation (Hjärt-Lungfonden).
 license: EUPL-1.2
+doi: 10.5281/zenodo.25001754
 version: "4.7"
 date-released: "2026-12-09"
 repository-code: "https://github.com/KIDS-ischemia/totalami"
