@@ -6,6 +6,8 @@ TOTAL-AMI is a Swedish research project on acute myocardial infarction. This rep
 
 **This repository contains no data, and TOTAL-AMI is not a data provider.** The registry data (from SWEDEHEART via Uppsala Clinical Research Center, the National Board of Health and Welfare, and Statistics Sweden) are personal data held by the project under its ethical approval, processed on a secure server and used only in the project's own studies. The project does not share data, run analyses for others or offer database services. The code is published so that the methods behind TOTAL-AMI studies can be read, checked and reused; researchers who need registry data for their own work apply to the registry holders. The tests run on small synthetic registries made up for the purpose.
 
+**Review status.** The code has so far been written and reviewed by the maintainer and tested on synthetic registries and with counts checked against the delivered data; it has not yet been reviewed independently. Before using a variable in a study, check that it is reasonable: read its definition, and compare its distribution and proportions with what is known from the literature. Please report anything that looks wrong as an issue.
+
 ------------------------------------------------------------------------
 
 ## Development Status
