@@ -11,6 +11,8 @@ delivered data are described in words; the checks behind them are in
 - README and site state the review status: the code has not yet been
   reviewed independently, and users should check each variable they use.
 - Zenodo DOI in the README and `CITATION.cff`.
+- The site moves to <https://totalami.se/>; the GitHub Pages address
+  forwards to it.
 
 ## 4.7 (December 2026, first public release)
 
