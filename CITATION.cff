@@ -53,7 +53,7 @@ doi: 10.5281/zenodo.25001754
 version: "4.7"
 date-released: "2026-12-09"
 repository-code: "https://github.com/KIDS-ischemia/totalami"
-url: "https://kids-ischemia.github.io/totalami/"
+url: "https://totalami.se/"
 keywords:
   - myocardial infarction
   - registry

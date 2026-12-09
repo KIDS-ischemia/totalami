@@ -5,7 +5,7 @@ project:
 website:
   title: "TOTAL-AMI"
   description: "TOTAL-AMI, a Swedish research project on acute myocardial infarction: code and documentation for the project's analysis datasets."
-  site-url: "https://kids-ischemia.github.io/totalami/"
+  site-url: "https://totalami.se/"
   repo-url: "https://github.com/KIDS-ischemia/totalami"
   page-navigation: true
   navbar:
