@@ -4,6 +4,14 @@ Changes to the code and the definitions, newest first. Results on the
 delivered data are described in words; the checks behind them are in
 `docs/development_decisions.md`.
 
+## Unreleased
+
+### Changed
+
+- README and site state the review status: the code has not yet been
+  reviewed independently, and users should check each variable they use.
+- Zenodo DOI in the README and `CITATION.cff`.
+
 ## 4.7 (December 2026, first public release)
 
 The repository moves to <https://github.com/KIDS-ischemia/totalami> and the

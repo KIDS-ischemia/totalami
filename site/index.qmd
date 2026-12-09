@@ -33,6 +33,10 @@ toc: false
 
 TOTAL-AMI is a research project, not a data provider. The registry data are held by the project under its ethical approval and are used only in the project's own studies; the project does not share data, run analyses for others or offer database services. The code and the documentation are published so that the methods behind TOTAL-AMI studies can be read, checked and reused. Researchers who need Swedish registry data for their own work apply to the registry holders.
 
+:::{.note}
+**Review status.** The code has so far been written and reviewed by the maintainer, with help from AI tools, and tested on synthetic registries and with counts checked against the delivered data; it has not yet been reviewed independently. Before using a variable in a study, check that it is reasonable: read its definition, and compare its distribution and proportions with what is known from the literature. Please report anything that looks wrong as an issue in the [repository](https://github.com/KIDS-ischemia/totalami/issues).
+:::
+
 ## Registries
 
 ```{=html}
