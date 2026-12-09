@@ -1,0 +1,37 @@
+raw_field,name,type,unknown_codes,valid_from,label,coding
+LopNr,LopNr,key,,,Pseudonymised person id (SCB),
+sos_sid,examination_id,key,,,Examination registration id (Socialstyrelsen),
+CENTREID,hospital_unit,text,,,Vårdenhet,
+CTDAT,examination_date,date,,,Datum för undersökning,
+AKUTUNDERSOKNING,acute_examination,code,,2016-01-01,Akut undersökning,0=Nej | 1=Ja
+JOURTID,urgency,code,,1980-01-01,Jourtid,1=Planerad på kontorstid | 2=Akutfall på kontorstid | 3=Akutfall på jourtid | 4=Subakut på kontorstid | 5=Subakut på jourtid
+INDIKATION_MAIN,indication_main,code,,2016-01-01,Indikation,1=Utredning av kranskärlssjukdom (CAD) | 2=Kartläggning inför operation | 3=Komplement till invasiv angio | 4=Elfys/Arytmi | 5=Klaffbedömning/annan funktionell | 6=GUCH | 7=Hjärttransplantation före/efter | 8=Forskning och utveckling | 9=Övrigt
+INDIKATION_1,indication_detail,code,,2016-01-01,Indikation,111=Oklar bröstsmärta/dyspné | 112=Tyst ischemi | 113=Stabil kranskärlssjukdom | 114=Instabil hjärtsjukdom | 115=Hjärtsvikt/kardiomyopati | 117=NSTEMI | 118=Arytmi | 119=Hjärtstopp | 116=Annat | 121=Klaffoperation | 122=Klaff+aorta | 123=Reop CABG | 124=Annan hjärtoperation | 125=Icke-kardiell operation | 131=Kartläggning inför angio av grafter/nativa kärl | 132=Coronarangiografi ej konklusiv | 133=Coronarangiografi ej genomförbar | 134=Komplikation vid coronarangiografi | 135=Inför åtgärd av CTO | 141=Inför/efter ablation i förmak | 142=Sinus coronarius/venogram | 143=Hjärtstopp/arytmi | 145=LAAO | 144=Övrigt | 154=Aortaklaff/TAVI | 155=Mitralisklaff | 156=Trikuspidalisklaff | 157=Pulmonalisklaff | 151=Endokardit | 158=Klaffprotesbedömning | 159=Kammarfunktion | 152=Funktionell undersökning | 153=TAVI | 160=GUCH | 170=Hjärttransplantation före/efter | 180=Forskning och utveckling | 190=Övrigt
+INDIKATION,indication_before_2016,code,,1980-01-01,Indikation,1=Stabil kranskärlssjukdom | 2=Instabil kranskärlssjukdom | 3=ST-höjningsinfarkt | 4=St-höjningsinfarkt/Rescue PCI | 5=ST-höjningsinfarkt/utan pågående ischemi | 6=Oklara bröstsmärtor | 7=Tyst ischemi | 8=Arytmiutredning | 9=Vitieutredning | 10=Akut hjärtinfarkt - mekaniskt komplikation | 11=Forskning och utveckling | 12=Hjärtsvikt/kardiomyopati | 13=Misstänkt komplikation Angio/PCI | 14=Aortaanerysm/dissektion | 15=Kontroll efter transplantion | 16=Hjärtstopp | 17=Misstänkt komplikation vid CABG | 18=Cor. ai ej genomförbar | 19=CT inför lungvensablation | 20=CT inför re-operation | 21=Bedömning av grafter inför Angiografi | 22=Triple rule-out | 88=Övrigt
+HEIGHT,height_cm,number,,,Längd (cm),
+WEIGHT,weight_kg,number,,,Vikt (kg),
+SKREATININ,creatinine_umol_l,number,,,S-Kreatinin (mikromol/L),
+TIDINF,prior_mi,code,9,1980-01-01,Tidigare infarkt,0=Nej | 1=Ja | 9=Okänt
+TIDPCI,prior_pci,code,9,1980-01-01,Tidigare PCI,0=Nej | 1=Ja | 9=Okänt
+TIDCABG,prior_cabg,code,9,1980-01-01,Tidigare CABG,0=Nej | 1=Ja | 9=Okänt
+DIABETES,diabetes,code,9,1980-01-01,Diabetes,0=Nej | 1=Ja | 9=Okänt
+DIABETESINSULIN,diabetes_insulin,code,9,1980-01-01,Insulin,0=Nej | 1=Ja | 9=Okänt
+SMOKING_STATUS,smoking,code,9,2009-12-01,Rökning,0=Aldrig varit rökare | 1=Ex-rökare >1 mån | 2=Rökare | 9=Okänt
+HYPERTON,treated_hypertension,code,9,1980-01-01,Behandlad hypertoni,0=Nej | 1=Ja | 9=Okänt
+HYPERLIP,lipid_lowering,code,9,1980-01-01,Lipidsänkande medel,0=Nej | 1=Ja | 9=Okänt
+CALCIUMSCORE,calcium_score,number,,,Calcium score,
+CALCIUMSCORENOTDONE,calcium_score_not_done,code,,2008-04-29,Ej utfört,
+KRANSKARLEJBEDOMDA,coronaries_not_assessed,code,,2008-04-29,Kranskärlen är inte bedömda.,
+EJKONKLUSIVUND,inconclusive,code,9,1980-01-01,Ej konklusiv undersökning,0=Nej | 1=Ja | 9=Okänt
+AVSLUTHOGTCALCIUM,stopped_high_calcium,code,9,2008-04-29,Avslut pga högt calcium,0=Nej | 1=Ja | 9=Okänt
+TATAST_STENOS_VESSEL,most_severe_stenosis_vessel,code,,2019-12-04,Kärl med tätaste stenos,1=LM | 2=LAD | 3=CX | 4=RCA
+TATAST_STENOS_GRAD,most_severe_stenosis_grade,code,,2019-12-04,Stenosgrad,1=Minimal (1-24%) | 2=Mild (25-49%) | 3=Moderat (50-69%) | 4=Svår (70-99%) | 5=Ockluderad (100%)
+VULNERABELT_PLACK,vulnerable_plaque,code,,2019-12-04,Högriskplack,0=Nej | 1=Ja
+CABG,graft_stenosis,code,9,1980-01-01,Stenos/ocklusion i CABG-graft,0=Nej | 1=Ja | 9=Okänt
+STENOS,stenosis_in_treated_segment,code,9,1980-01-01,Stenos/ocklusion i tidigare PCI-behandlat segment,0=Nej | 1=Ja | 9=Okänt
+ANOMALKARLANATOMI,anomalous_coronary,code,,2016-01-01,Anomal kärlanatomi,0=Nej | 1=Ja
+CT_FFR_UTFORT,ct_ffr_done,code,9,2019-12-04,CT FFR utfört,0=Nej | 1=Ja | 9=Okänt
+CT_PERFUSION_UTFORT,ct_perfusion_done,code,9,2019-12-04,CT perfusion utfört,0=Nej | 1=Ja | 9=Okänt
+LVEF,lvef_percent,number,,,LV EF  (%),
+LABALLERGIALLV,lab_severe_allergic_reaction,code,9,1980-01-01,Allergisk reaktion allvarlig Lab,0=Nej | 1=Ja | 9=Okänt
+LABHEMO,lab_haemodynamic_complication,code,9,1980-01-01,Hemodynamisk komplikation Lab,0=Nej | 1=Ja | 9=Okänt

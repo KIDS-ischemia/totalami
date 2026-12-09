@@ -1,0 +1,142 @@
+# Registry Manifest
+#
+# Each block defines a registry that can be ingested automatically.
+# Adding a new registry = adding a block here. No pipeline code changes needed.
+#
+# Fields:
+#   full_name      — Human-readable name
+#   source_format  — "sas" or "csv"
+#   source_subdir  — Subfolder name under paths$raw and paths$parquet
+#   latest_delivery — Latest delivery date (YYYYMMDD) for tracking updates. This specifies which subfolder to read from in the raw and parquet directories.
+#   id_var         — Join key (most often lopnr)
+#   large_file     — Optional flag for files needing chunked / multi-file handling
+#   tables         — Parquet tables the pipelines read, as logical name: file stem.
+#                    The stem is the source file name without extension; ingest
+#                    writes it as <stem>.parquet, or as <stem>/part-*.parquet for
+#                    chunked files. A new delivery with new file names only needs
+#                    these stems updated. Registries with yearly files (RTB, LISA)
+#                    are read as a whole directory and need no tables entry.
+#   notes          — Free-text notes
+
+# Masking rules of the delivery the parquet files come from. Socialstyrelsen
+# truncates or blanks some diagnosis and operation codes; a comorbidity flag
+# whose codes are all lost is set to NA (see variable_availability() in
+# R/ingest/check_code_masking.R). A new delivery needs its own rules file
+# (e.g. resources/code_masking_v5.csv) named here. Remove the entry to treat
+# every code as delivered in full.
+code_masking: "resources/code_masking_v4.csv"
+
+registries:
+  
+  totalami:
+    full_name: "TOTAL-AMI specific data"
+    source_format: sas
+    source_subdir: "totalami_specific"
+    tables:
+      kopplkontroller: "tj_lev_kopplkontroller"
+      senutv: "tj_lev_senutv"
+      grunduppg: "tj_lev_grunduppg"
+    latest_delivery: "20220515"
+    id_var: "XXXX"
+    id_var_alt: ["LopNr", "lopnr", "Lopnr"]
+    notes: "Separate files from the SCB merge, and specific trials (taste, validate)."
+
+  rikshia:
+    full_name: "RIKSHIA"
+    source_format: sas
+    source_subdir: "rikshia"
+    tables:
+      main: "sos_rikshia_sephia_physio"
+    latest_delivery: "20220515"
+    id_var: "LopNr"
+    notes: "SWEDEHEART's coronary care module. Contains every coronary care registration, not only AMI (use IndexAMI_* from the raw DIAG1-DIAG31 fields). This file also includes SEPHIA data."
+
+  par_ov:
+    full_name: "Patientregistret Öppenvård"
+    source_format: sas
+    source_subdir: "par_ov"
+    tables:
+      main: "ut_r_par_ov_42340_2024"
+    latest_delivery: "20250313"
+    id_var: "LopNr"
+    large_file: true
+
+  par_sv:
+    full_name: "Patientregistret Slutenvård"
+    source_format: sas
+    source_subdir: "par_sv"
+    tables:
+      main: "ut_r_par_sv_42340_2024"
+    latest_delivery: "20250313"
+    id_var: "XXXX"
+    large_file: true
+
+  lmr:
+    full_name: "Läkemedelsregistret"
+    source_format: sas
+    source_subdir: "lmr"
+    tables:
+      main: "ut_r_lmed_42340_2024"
+    latest_delivery: "20241206"
+    id_var: "XXXX"
+    large_file: true
+    encoding: "latin1"
+    notes: "Drug dispensations. May be large. Source file uses Latin-1 encoding."
+
+  iot:
+    full_name: "Inkomst- och taxeringsregistret (IOT)"
+    source_format: sas
+    source_subdir: "iot"
+    latest_delivery: "20220515"
+    id_var: "Lopnr"
+    notes: "Income and taxation data. Files from 1968-1989"
+
+  lisa:
+    full_name: "Longitudinell integrationsdatabas för sjukförsäkrings- och arbetsmarknadsstudier (LISA)"
+    source_format: sas
+    source_subdir: "lisa"
+    latest_delivery: "20220515"
+    id_var: "LopNr"
+    notes: "One row per person per year. May arrive split by year. Files from 1990-2020."
+  
+  rams:
+    full_name: "Registerbaserad arbetsmarknadsstatistik (RAMS)"
+    source_format: sas
+    source_subdir: "rams"
+    latest_delivery: "20220515"
+    id_var: "LopNr"
+    notes: "files from 1985-1989"
+
+  rtb:
+    full_name: "Registret över totalbefolkningen (RTB)"
+    source_format: sas
+    source_subdir: "rtb"
+    latest_delivery: "20220515"
+    id_var: "LopNr"
+    notes: "Demographics, migration, civil status. Files from 1968-2021."
+
+  dors:
+    full_name: "Dödsorsaksregistret"
+    source_format: sas
+    source_subdir: "dors"
+    tables:
+      main: "ut_r_dors_42340_2024"
+    id_var: "LopNr"
+    latest_delivery: "20241206"
+    notes: "Cause of death registry."
+
+  scaar:
+    full_name: "SCAAR — Swedish Coronary Angiography and Angioplasty Registry"
+    source_format: sas
+    source_subdir: "scaar"
+    tables:
+      procedures: "sos_procedur"
+      ct_procedures: "sos_ctprocedur"
+    latest_delivery: "20220515"
+    id_var: "LopNr"
+    notes: >
+      Procedure-level register for coronary angiography and PCI.
+      Main file: sos_procedur.sas7bdat (262 columns).
+      REGTYP: 1 = angio only, 2 = PCI, 3 = angio+PCI (verify).
+      INTERDAT (DATE) is the procedure date.
+      Linked to RIKSHIA via LopNr + INTERDAT BETWEEN ADMISSION_DATE AND DISCHARGE_DATE.

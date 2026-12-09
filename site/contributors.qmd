@@ -1,0 +1,30 @@
+---
+title: "Contributors"
+toc: false
+---
+
+```{r}
+people <- yaml::read_yaml("contributors.yml")
+esc <- htmltools::htmlEscape
+# The project owner and the maintainer carry a role.
+row <- function(p) {
+  role <- if (!is.null(p$role)) esc(p$role) else ""
+  details <- c(
+    if (!is.null(p$affiliation)) esc(p$affiliation),
+    if (!is.null(p$orcid)) sprintf('<a href="https://orcid.org/%s">ORCID</a>', p$orcid)
+  )
+  sprintf(
+    '<li><span class="person-name">%s</span><span class="person-role">%s</span><span class="person-detail">%s</span></li>',
+    esc(p$name), role, paste(details, collapse = " · ")
+  )
+}
+```
+
+TOTAL-AMI is led by its steering group.
+
+```{r}
+#| output: asis
+cat('```{=html}\n<ul class="people-list">\n', paste(vapply(people, row, character(1)), collapse = "\n"), '\n</ul>\n```\n', sep = "")
+```
+
+Questions about the code or the documentation can be raised as issues in the repository.

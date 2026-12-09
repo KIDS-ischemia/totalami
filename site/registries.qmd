@@ -1,0 +1,30 @@
+---
+title: "Registries"
+---
+
+All registries are linked on the pseudonymised identifier `LopNr`. Raw deliveries are converted once to Parquet and never modified; every derived variable is computed from those raw files.
+
+| Abbreviation | Register | Holder | Role in the project's datasets |
+|---|---|---|---|
+| RIKSHIA | Register of Information and Knowledge about Swedish Heart Intensive Care Admissions (SWEDEHEART), incl. SEPHIA follow-up | SWEDEHEART, via the National Board of Health and Welfare | Every coronary care registration with in-hospital data; AMI is identified from the discharge diagnoses |
+| SCAAR | Swedish Coronary Angiography and Angioplasty Registry (SWEDEHEART), incl. the coronary CT module | SWEDEHEART | Angiography, PCI and coronary CT angiography |
+| PAR | National Patient Register, inpatient and specialised outpatient care | National Board of Health and Welfare | Diagnoses (ICD-7 to ICD-10) and procedures (KVÅ) |
+| LMR | Prescribed Drug Register | National Board of Health and Welfare | Dispensed drugs (ATC), from July 2005 |
+| DORS | Cause of Death Register | National Board of Health and Welfare | Date and underlying cause of death |
+| RTB | Total Population Register | Statistics Sweden | Civil status, parish and municipality, one snapshot per year |
+| LISA | Longitudinal integrated database for health insurance and labour market studies | Statistics Sweden | Disposable income, one row per person and year |
+| SCB files | Case–comparator matching (`tj_lev_kopplkontroller`), background variables (`tj_lev_grunduppg`) and emigration (`tj_lev_senutv`) | Statistics Sweden | Comparators, time-invariant background variables and emigration censoring |
+
+## Coverage that affects definitions
+
+- **PAR** inpatient care is nationwide from 1987; specialised outpatient care from 2001. Diagnoses are coded in ICD-7 (before 1969), ICD-8 (1969–1986), ICD-9 (1987–1997, Swedish version with letter suffixes) and ICD-10 (from 1997). The v4 delivery holds inpatient care from 1987 and outpatient care from 2005, both to 2024, so the ICD-7 and ICD-8 code lists are never reached.
+- **What the v4 delivery covers.** The SWEDEHEART data (RIKSHIA, SCAAR) run to early 2022, so index dates end in 2022. PAR, DORS and LMR come from later extracts. Follow-up ends on 31 October 2024, the last month in which DORS is complete. LISA runs 1990–2020 and RTB to 2021. The years present in each source are listed in `resources/metadata/dataset_summary.yaml`.
+- **Some delivered codes are masked.** To reduce the risk of identification, Socialstyrelsen blanked part of the PAR diagnosis and operation codes and the DORS causes, and truncated others to three characters; a blanked code arrives as the marker `[BLANKAD]`, which covers about half of all PAR outpatient diagnosis positions. A code list can therefore be complete and still fail to match. The ICD-10 I chapter is kept in full, and LMR is not masked at all, so the drug flags are unaffected. Checked against the delivered data on 2026-10-09 with `R/ingest/check_masking_in_data.R`; the rules are in `resources/code_masking_v4.csv` and the effect on each variable in [`docs/delivery_v4.md`](https://github.com/KIDS-ischemia/totalami/blob/main/docs/delivery_v4.md). [Variables](variables.qmd) carries the same warning.
+- **LMR** starts on 1 July 2005. Drug variables before that are 0 by construction; `LMR_complete_lookback` marks rows whose whole lookback window is covered.
+- **RIKSHIA** holds every coronary care registration, not only myocardial infarctions, so an AMI registration is identified from its own raw discharge diagnoses (`IndexAMI_any`, see [Variables](variables.qmd#index-registration-rikshia)).
+- **The care-chain id `sos_mceid`** is in practice one id per RIKSHIA registration: on the delivered data practically every id has exactly one registration. It does *not* group transfers or the records that repeat an admission, so the date-based transfer rules are still needed. What it does do is tie a SCAAR procedure to the RIKSHIA registration of the same hospital episode, which is used alongside the date window when discharge dates are wrong or missing.
+- **SWEDEHEART derived variables** (prefix `d_`) are delivered alongside the raw fields. Their derivations are not published, so definitions here use raw fields and their codings from the SWEDEHEART variable list.
+- **Duplicate SCB rows.** A person who changed personnummer can appear twice in the SCB files (technical report 254 985/898 768-7, section 2.3.3). The pipelines reduce each file to one row per person, or per person and year for RTB and LISA, keeping a value when duplicate rows agree and setting it to NA when they disagree.
+- **RTB immigration dates are unreliable**, because an immigration is sometimes registered after the person arrived. Only emigration dates (`tj_lev_senutv`) are used, and only for censoring. That file runs to the end of 2021 and holds each person's latest emigration only, so emigrations after 2021, and earlier ones followed by a return, are not seen; those persons are followed as if they lived in Sweden.
+- **IOT (1968–1989) and RAMS (1985–1989)** are part of the delivery but no variable is derived from them yet, so income is only available from 1990 through LISA.
+- **Variable lists** are published by each registry holder. This site lists only the fields the code uses.

@@ -1,0 +1,15 @@
+variable_name,atc_pattern,match_type,description,category,notes
+statin,C10AA|C10BA01|C10BA02|C10BA03|C10BA04|C10BA05|C10BA06|C10BA07|C10BA08|C10BA09|C10BA11|C10BA12|C10BA13|C10BA14|C10BA15|C10BA16|C10BX,startswith,Any statin-containing product,Medication,Single statins (C10AA) and every combination containing a statin: C10BA except C10BA10 (bempedoic acid + ezetimibe) and all of C10BX
+ezetimibe,C10AX09|C10BA02|C10BA05|C10BA06|C10BA10|C10BA11|C10BA12|C10BA13|C10BA15,exact,Any ezetimibe-containing product,Medication,Single ezetimibe and all C10BA combinations containing it
+bempedoic_acid,C10AX15|C10BA10,exact,Any bempedoic acid-containing product,Medication,Single and with ezetimibe
+pcsk9_inhibitor,C10AX13|C10AX14|C10AX16,exact,PCSK9-targeted therapy,Medication,Evolocumab and alirocumab (antibodies) and inclisiran (siRNA)
+fibrates,C10AB|C10BA03|C10BA04|C10BA09|C10BA12|C10BA14|C10BA15|C10BA16,startswith,Any fibrate-containing product,Medication,C10AB and every C10BA combination containing fenofibrate
+bile_acid_sequestrants,C10AC01|C10AC02|C10AC04,exact,Bile acid sequestrants,Medication,-
+lipid_lowering,C10,startswith,Any lipid-lowering product,Medication,All of ATC C10 (single agents and combinations)
+aspirin,B01AC06|B01AC56|C10BX01|C10BX02|C10BX04|C10BX05|C10BX06|C10BX08|C10BX12,exact,Any low-dose acetylsalicylic acid product,Medication,"B01AC06, with a proton pump inhibitor (B01AC56) and statin combinations in C10BX. Unspecified antiplatelet combinations (B01AC30) and analgesic ASA (N02BA) are not included"
+p2y12_inhibitor,B01AC04|B01AC05|B01AC22|B01AC24,exact,Oral P2Y12 inhibitor,Medication,Clopidogrel (B01AC04); ticlopidine (B01AC05); prasugrel (B01AC22); ticagrelor (B01AC24)
+beta_blocker,C07|C10BX22,startswith,Any beta blocker-containing product,Medication,All C07 (including diuretic and other combinations) and rosuvastatin + nebivolol (C10BX22)
+acei_arb,C09A|C09B|C09C|C09D|C10BX04|C10BX06|C10BX07|C10BX10|C10BX11|C10BX12|C10BX13|C10BX14|C10BX15|C10BX16|C10BX17|C10BX18|C10BX19|C10BX20|C10BX21|C10BX23|C10BX24,startswith,Any ACE inhibitor- or ARB-containing product,Medication,C09A-C09D (C09D includes sacubitril/valsartan) and statin combinations in C10BX containing an ACE inhibitor or ARB
+aldosterone_antagonist,C03DA01|C03DA02|C03DA03|C03DA04|C03DA05,exact,Aldosterone antagonist,Medication,-
+non_lipid_lld,C10AB|C10AC|C10AD|C10AX|C10BA,startswith,Any non-statin lipid-lowering product,Medication,Fibrates/resins/nicotinic acid/other C10AX and every C10BA combination (each contains a non-statin agent)
+anticoagulant,B01AA03|B01AE07|B01AF01|B01AF02|B01AF03|B01AF04,exact,Anticoagulant,Medication,Warfarin and DOACs

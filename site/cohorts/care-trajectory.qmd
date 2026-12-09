@@ -1,0 +1,32 @@
+---
+title: "Care trajectory"
+---
+
+```{r}
+source("../_common.R")
+```
+
+## At a glance
+
+```{r}
+#| output: asis
+s <- dataset_summary()
+ct <- s$care_trajectory
+key_figures(list(
+  "events" = fmt_count(ct$events),
+  "persons" = fmt_count(ct$persons),
+  "event years" = paste(ct$years, collapse = "–")
+))
+types <- ct$events_by_type
+cat(md_table(data.frame(
+  `Source: event type` = paste0("`", names(types), "`"),
+  Events = vapply(types, fmt_count, character(1)),
+  check.names = FALSE
+)), sep = "\n")
+cat(sprintf('\n\n<p class="counts-note">%s. Outpatient visits are not included by default.</p>', counts_note(s)))
+```
+
+```{r}
+#| output: asis
+include_doc("care_trajectory.md")
+```

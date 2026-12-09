@@ -1,0 +1,71 @@
+---
+title: "RIKSHIA cohort"
+---
+
+```{r}
+source("../_common.R")
+```
+
+## At a glance
+
+```{r}
+#| output: asis
+s <- dataset_summary()
+r <- s$rikshia
+key_figures(list(
+  "registrations" = fmt_count(r$registrations),
+  "persons" = fmt_count(r$persons),
+  "AMI registrations (`IndexAMI_any`)" = fmt_count(r$ami_registrations),
+  "persons with an AMI registration" = fmt_count(r$ami_persons),
+  "admission years" = paste(r$years, collapse = "–")
+))
+year_bars(list(all = r$registrations_by_year, ami = r$ami_registrations_by_year),
+          "Registrations per admission year (grey) and those that are AMIs (red). 2022 is a partial year.")
+cat(sprintf('<p class="counts-note">%s. %s registrations have a missing or implausible admission date. Those without an admission date are kept, but every variable measured from the index date is NA for them.</p>',
+            counts_note(s), fmt_count(r$registrations_by_year$other_or_missing)))
+```
+
+How the dataset is assembled. The steps below the diagram give the rules in full.
+
+```{=html}
+<div class="flow">
+
+<div class="flow-row"><div class="flow-box source">
+<span class="flow-name">RIKSHIA <code>sos_rikshia_sephia_physio</code></span>
+<span class="flow-note">One row per coronary care registration, roughly 860 columns, including the SEPHIA follow-up.</span>
+</div></div>
+
+<p class="flow-step">The admission date becomes the index date <code>Datum</code>. Every registration is kept, including several records of the same admission, which are counted in <code>n_rikshia_rows_same_admission</code>.</p>
+
+<div class="flow-row"><div class="flow-box">
+<span class="flow-name">Base cohort, with the index AMI flags</span>
+<span class="flow-note">RIKSHIA holds every coronary care registration, so <code>IndexAMI_main</code>, <code>IndexAMI_any</code> and <code>IndexAMI_first</code> mark from the raw discharge diagnoses which of them are infarctions. The derivations run on a narrow table; the wide columns are joined back at the end.</span>
+</div></div>
+
+<p class="flow-step">Each row then gets its variables, measured from its own index date.</p>
+
+<div class="flow-row split">
+<div class="flow-box">
+<span class="flow-name">Before index</span>
+<span class="flow-note">PAR diagnoses and the Charlson index · dispensed drugs from LMR · diabetes and hypertension.</span>
+</div>
+<div class="flow-box">
+<span class="flow-name">During the stay and after</span>
+<span class="flow-note">SCAAR angiography and PCI flags and treatment delays · death and cause of death from DORS · emigration · outcomes after index.</span>
+</div>
+</div>
+
+<p class="flow-step"><code>CensorDate</code> is the earliest of death, first emigration after index and the end of follow-up; follow-up time and every event indicator are measured against it.</p>
+
+<div class="flow-row"><div class="flow-box output">
+<span class="flow-name"><code>TAMI4_rikshia_analysis_set.parquet</code></span>
+<span class="flow-note">One row per RIKSHIA registration: the derived variables and all the raw registry columns.</span>
+</div></div>
+
+</div>
+```
+
+```{r}
+#| output: asis
+include_doc("rikshia_pipeline.md")
+```

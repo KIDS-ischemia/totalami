@@ -1,0 +1,74 @@
+---
+title: "Using the code"
+---
+
+The code is published so that the methods of TOTAL-AMI studies can be read, checked and reused; it runs on a registry delivery, which neither this site nor the repository provides. It is R, using DuckDB to read Parquet files directly from disk, so the full registries never need to fit in memory. Package versions are locked with `renv`.
+
+## Dates in the current delivery (v4)
+
+| | Date |
+|---|---|
+| Index dates (RIKSHIA, SCAAR) | to early 2022 |
+| End of follow-up (`end_of_followup`) | **2024-10-31**, the last month in which the death register is complete |
+| Emigration known | to 2021-12-31; later emigrations are not seen |
+| Dispensed drugs (LMR) | from 2005-07-01 |
+
+The end of follow-up is set in `config.yaml`; use 2024-10-31 for the v4 delivery. Coverage of every source is on [Registries](registries.qmd).
+
+## Running the pipelines
+
+1. Clone the repository and restore packages with `renv::restore()`.
+2. Copy `config.yaml.example` to `config.yaml` and set the paths to the raw files, the Parquet directory, the output directory, and `end_of_followup` (2024-10-31 for v4).
+3. Convert a delivery to Parquet with `run_ingest()` (`R/ingest/run_ingest.R`). With a new delivery, first update the file names under `tables:` in `registry_manifest.yaml`.
+4. Check that every table and column the code uses is present:
+
+   ```bash
+   Rscript R/ingest/check_parquet_columns.R
+   ```
+
+5. Build the datasets:
+
+   ```r
+   source("R/subprojects/run_subproject.R")
+   run_subproject("rikshia", overwrite = TRUE)
+   run_subproject("case_comparator", overwrite = TRUE)
+   run_subproject("scaar_procedures", overwrite = TRUE)  # SCAAR angio/PCI and CT tables
+   run_subproject("care_trajectory", overwrite = TRUE)   # care events per person
+   ```
+
+   `Rscript R/run_pipelines.R` runs all four in that order; with arguments it runs only the subprojects named. It prints the DuckDB limits in effect first.
+
+Each subproject writes its Parquet files to `derived/subprojects/<name>/base/` and a QC note of counts only to `derived/subprojects/<name>/qc/summary.txt`.
+
+## Memory and threads
+
+Left alone, DuckDB sizes itself from the whole machine rather than from your share of it, so every connection is opened with a memory limit, a thread count and a spill directory on local disk. Each value comes from an environment variable if set, otherwise from the `duckdb:` section of your `config.yaml`, otherwise from a default that works on any machine:
+
+| Setting | `config.yaml` key | Default |
+|---|---|---|
+| `DUCKDB_MEMORY_LIMIT` | `duckdb.memory_limit` | `8GB` |
+| `DUCKDB_THREADS` | `duckdb.threads` | `4` |
+| `DUCKDB_TEMP_DIR` | `duckdb.temp_dir` | a folder in R's temp directory |
+| `DUCKDB_ROW_GROUP_SIZE` | — | `20000` rows per Parquet row group |
+
+Raise the limit and the thread count to your share of the machine before running on a full delivery. Keep the memory limit well below the memory available to you, since R and anything pulled into it share the same budget.
+
+## Tests
+
+Every derivation is tested on small synthetic registries. The tests need no registry data:
+
+```bash
+for f in tests/test_*.R; do Rscript "$f" > /dev/null 2>&1 && echo "ok    $f" || echo "FAIL  $f"; done
+```
+
+## Using the functions
+
+Studies within TOTAL-AMI read the analysis datasets or call the variable functions directly, for example `add_prior_coronary_flags()` or `link_first_scaar_to_rikshia()` for SCAAR-based cohorts. To change a code list, edit the CSV file in `resources/`. The tests and this site both use those files.
+
+## Writing conventions
+
+The code is written so that another analyst can read and change it by hand. Assumptions about registry provenance, code matching, date boundaries, censoring and missing values are stated where they are implemented.
+
+## Contributing
+
+To report a problem or propose a change, see [`CONTRIBUTING.md`](https://github.com/KIDS-ischemia/totalami/blob/main/CONTRIBUTING.md). In short: never share registry data or small counts, put definitions in the code-list files, add a synthetic test case, and update the documentation and the [changelog](changelog.qmd) in the same pull request.

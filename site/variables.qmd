@@ -1,0 +1,284 @@
+---
+title: "Variables"
+---
+
+```{r}
+source("_common.R")
+```
+
+Every baseline variable is measured relative to the index date of its row. A person with several index dates gets each row computed separately. Codes are matched from the start of the registry code, so `I21` covers `I210`–`I219`; a code with `*` covers every code that starts with it, and square brackets are a character range, so `E1[0-4]` covers `E10`–`E14`. The tables on this page are generated from the definition files in [`resources/`](https://github.com/KIDS-ischemia/totalami/tree/main/resources).
+
+The comorbidity, Charlson, drug, diabetes/hypertension, death and outcome variables are in both the [RIKSHIA](cohorts/rikshia.qmd) and the [case–comparator](cohorts/case-comparator.qmd) dataset, as are the personnummer flags from SCB. The SCAAR variables below are in the RIKSHIA dataset only, and the rest of the SCB background variables in the case–comparator dataset only.
+
+## Comorbidity before index (`kom_*`)
+
+The comorbidity ("kom") flags use the definitions of the earlier TOTAL-AMI database. A flag is 1 when the Patient Register has a matching code in any diagnosis position (`HDIA`, `DIA1`–`DIA30`) or operation code, inpatient or outpatient, with no lower time limit. Most flags count stays that ended before the index date (`UTDATUMA < Datum`; outpatient visits use the visit date); for the chronic diseases COPD, dementia and diabetes a stay admitted on or before the index date counts, so the index stay is included. ICD-9 (1987–1997) and ICD-10 codes are both listed; operation codes are KVÅ and the older KOP codes. A variable listed with two sources is 1 if either matches.
+
+*In current delivery* shows whether the flag can be identified despite Socialstyrelsen's code masking: **Yes** (all codes delivered), **Partial** (some codes removed or shortened, so the flag undercounts) or **No (NA)** (all codes removed, so the column is NA for everyone rather than 0).
+
+```{=html}
+<div class="notice">
+<p class="notice-title">The case–comparator set uses a different rule for COPD, dementia and diabetes</p>
+<p>In the RIKSHIA cohort <code>kom_copd</code>, <code>kom_dementia</code> and <code>kom_diabetes</code> count a diagnosis recorded during the index stay. In the case–comparator set the index stay never counts, because comparators have no index stay, and these three flags are named <code>kom_copd_before_index</code>, <code>kom_dementia_before_index</code> and <code>kom_diabetes_before_index</code>. See the column "Case–comparator" below.</p>
+</div>
+```
+
+```{r}
+kom <- resource("kom")
+md_table(data.frame(
+  Variable = paste0("`", kom$variable_name, "`"),
+  `In current delivery` = in_current_delivery(kom$variable_name),
+  Description = kom$description,
+  Source = ifelse(kom$source == "par_operation", "Operation", "Diagnosis"),
+  `Date rule (RIKSHIA)` = ifelse(kom$date_rule == "admitted_up_to_index",
+                       "Admitted on or before index", "Discharged before index"),
+  `Case–comparator` = ifelse(kom$date_rule == "admitted_up_to_index",
+                       paste0("**Discharged before index**, as `", kom$variable_name, "_before_index`"),
+                       "Same"),
+  Codes = chips(kom$pattern),
+  check.names = FALSE
+))
+```
+
+Deviations from the old definitions: `kom_cancer` includes all malignancies (C00–C97, ICD-9 140–208), where the old database had only C14–C20; this was decided by the project lead. `kom_af` uses the Swedish ICD-9 code `427D` for the old document's `4273`. `kom_urological_bleeding` uses all of R31, because PAR records haematuria as R319, not as the old document's R310, R311 or R318. In the current delivery some codes are removed by Socialstyrelsen's masking: thyroid disease (E00–E07, so `kom_thyroid_disease` is NA), TIA (G45; only ICD-9 435 is found), unspecified haemorrhage (R58), T79.5, P29.0 and the ICD-9 dialysis codes V56A and V45B.
+
+## Charlson comorbidity index (`CCI_*`)
+
+The code lists, weights and hierarchy rules are those of the Swedish register adaptation: Ludvigsson JF, Appelros P, Askling J, et al. Adaptation of the Charlson Comorbidity Index for register-based research in Sweden. Clin Epidemiol. 2021;13:21–41. doi:10.2147/CLEP.S282475 (a corrigendum has been published). They are transcribed from the authors' reference scripts ([github.com/bjoroeKI/Charlson-comorbidity-index-revisited](https://github.com/bjoroeKI/Charlson-comorbidity-index-revisited)), with one list per ICD era. Any difference from that source is an error and should be reported. Diagnoses from stays that ended before the index date (`UTDATUMA < Datum`), no lower time limit.
+
+Each code list is matched only against diagnoses from its own era: ICD-7 before 1969, ICD-8 1969–1986, ICD-9 1987–1997 and ICD-10 from 1997. The reference's ICD-9/ICD-10 overlap is kept, so a 1997 diagnosis is checked against both lists. PAR begins in 1987 in the v4 delivery, so in practice only the ICD-9 and ICD-10 lists are ever used; the ICD-7 and ICD-8 columns are kept for a delivery that reaches further back.
+
+### What the index cannot capture in the current delivery
+
+Socialstyrelsen masked part of the diagnosis codes in the Patient Register: some codes are delivered with only 3 characters and others are removed (written as `[BLANKAD]`). This was checked against the delivered data on 2026-10-09. As a result the Charlson index is **underestimated**, and some components are incomplete or empty:
+
+- **Hemiplegia or paraplegia** (`CCI_hemiplegia`): all codes are removed (G80–G83, ICD-9 342–344). The column is NA (not 0), since the condition cannot be identified; `CCI_unweighted` and `CCI_weighted` count it as 0.
+- **Dementia** (`CCI_dementia`): F00–F03 and F05.1 are removed and G31.1/G31.9 are shortened to G31. Only Alzheimer's disease (G30) is found.
+- **Cerebrovascular disease**: TIA (G45) and ICD-9 437–438 are removed. Stroke (I60–I69) is found.
+- **Mild liver disease**: viral hepatitis (B15–B19) is removed.
+- **Severe liver disease**: the rule "mild liver disease with ascites" cannot be applied, because ascites (R18) is removed. Only the codes for severe liver disease itself count.
+- **Renal disease**: the glomerular disease codes N03.2–N03.7, N05.2–N05.7 and N25.0 are shortened and do not match; ICD-9 V-codes are removed. Chronic kidney disease (N18, N19), dialysis (Z49, Z99.2) and transplant (Z94.0) are found.
+- **Rheumatic disease**: M12.3 is shortened and some ICD-9 codes are removed.
+- **AIDS/HIV**: only B20–B24 is found.
+
+Diagnoses in the I chapter, diabetes (E10–E14), cancer (C chapter, 3 characters) and chronic pulmonary disease (J chapter, 3 characters) are not affected. Compare the index with studies on unmasked data with care, and consider analyses without the affected components. The next delivery (v5) is expected to be less masked. Details: `docs/delivery_v4.md` and `resources/metadata/code_masking_check.csv`.
+
+### Columns
+
+The dataset has **one 0/1 column per condition**, 18 in all, plus two scores:
+
+- `CCI_<condition>` is 1 if the person has the condition before the index date. These are the components of the index, and each can be used on its own. A condition whose codes are all removed in the current delivery is NA (`CCI_hemiplegia` in v4).
+- `CCI_unweighted` is the number of conditions.
+- `CCI_weighted` is the Charlson index: the sum of the weights in the table. Both scores count an NA condition as 0.
+
+The condition flags follow the Charlson hierarchy, so they add up to the index:
+
+| If the person has | then this flag is set to 0 |
+|---|---|
+| `CCI_severe_liver_disease` | `CCI_mild_liver_disease` |
+| `CCI_diabetes_with_chronic_complication` | `CCI_diabetes_without_chronic_complication` |
+| `CCI_metastatic_solid_tumor` | `CCI_malignancy` |
+
+The flags before the hierarchy are also in the dataset: `CCI_any_mild_liver_disease`, `CCI_any_severe_liver_disease`, `CCI_any_diabetes_without_chronic_complication` and `CCI_any_malignancy` (not part of the scores). Each is 1 if the person has a code for the condition, whatever else they have; `CCI_any_severe_liver_disease` counts severe-liver codes only.
+
+Severe liver disease also includes mild liver disease together with ascites (the `liver_special` codes `R18`, ICD-9 `789F`, ICD-8 `785,3`); these codes are not a column of their own.
+
+*In current delivery* shows whether the condition can be identified despite the code masking (ICD-9 and ICD-10 lists): **Yes**, **Partial** (the flag undercounts) or **No (NA)** (the column is NA and the scores count it as 0).
+
+```{r}
+#| column: page
+cci <- resource("charlson")
+cci <- cci[cci$variable_name != "liver_special", ]
+md_table(data.frame(
+  Variable = paste0("`CCI_", cci$variable_name, "`"),
+  `In current delivery` = in_current_delivery(paste0("CCI_", cci$variable_name)),
+  Condition = cci$description,
+  Weight = cci$score_weight,
+  `ICD-10` = chips(cci$icd10_pattern),
+  `ICD-9` = chips(cci$icd9_pattern),
+  `ICD-8` = chips(cci$icd8_pattern),
+  `ICD-7` = chips(cci$icd7_pattern),
+  check.names = FALSE
+))
+```
+
+## Dispensed drugs (`LMR_*_6m`)
+
+A flag is 1 when the person collected a product containing the substance 1–179 days before the index date (strictly between index − 180 days and the index date). Single agents and fixed-dose combinations both count, so a combination sets every flag it contains.
+
+```{r}
+atc <- resource("atc")
+md_table(data.frame(
+  Variable = paste0("`LMR_", atc$variable_name, "_6m`"),
+  Description = atc$description,
+  `ATC codes` = prefix_chips(atc$atc_pattern, atc$match_type),
+  check.names = FALSE
+))
+```
+
+## Diabetes and hypertension
+
+Composite variables combining diagnoses (any time before index) and drugs (1–179 days before index). The components are kept in the dataset.
+
+```{r}
+dm <- resource("dm_htn")
+md_table(data.frame(
+  Variable = paste0("`", dm$column_name, "`"),
+  Source = ifelse(dm$source == "lmr", "LMR", "PAR"),
+  Codes = chips(dm$pattern),
+  `Not counted` = chips(dm$exclude_pattern),
+  check.names = FALSE
+))
+```
+
+- `DM` = `DM_diagnosis` or `DM_drug`.
+- `HTN` = `HTN_diagnosis`, or `HTN_drug` without `HTN_explaining_diagnosis`.
+- GLP-1 receptor agonists, SGLT2 inhibitors and tirzepatide do not count as evidence of diabetes, because they are also prescribed for obesity, heart failure and kidney disease. Beta blockers, loop diuretics and aldosterone antagonists do not count as evidence of hypertension, because after myocardial infarction they are mostly given for angina, arrhythmia or heart failure.
+
+## SCAAR during the index stay (`SCAAR_*`)
+
+In the RIKSHIA dataset, every row also carries what SCAAR recorded during that hospital stay. A procedure belongs to the stay when its date falls between the admission date and the latest discharge date of that admission (admission + 30 days when the discharge date is missing or before the admission date), or when its care-episode id (`sos_mceid`) is the id of one of the stay's RIKSHIA registrations and the procedure is at most 30 days outside the stay. The procedure type comes from the raw `REGTYP` field (1 angiography, 2 PCI, 3 both), not from the UCR-derived `d_ANGIO`/`d_PCI`.
+
+| Variable | Definition |
+|---|---|
+| `SCAAR_n_procedures` | SCAAR registrations during the stay |
+| `SCAAR_had_angio` | 1 if any registration is an angiography (`REGTYP` 1 or 3) |
+| `SCAAR_had_pci` | 1 if any registration is a PCI (`REGTYP` 2 or 3) |
+| `SCAAR_first_proc_date` | Date of the earliest registration in the stay |
+| `SCAAR_indikation` | `INDIKATION` of the first registration |
+
+### Treatment delays
+
+Delays in minutes for the first PCI of the stay (the earliest procedure date, and on that date the earliest puncture; if that PCI lacks a time point the delay is NA, and a later, for example staged, PCI is not used instead), computed from the separate SCAAR date and clock-time fields so that a delay crossing midnight is still correct. A delay is NA when either time point is missing. Negative and very long values are kept as recorded; plausibility limits are a decision for each study.
+
+| Variable | From | To |
+|---|---|---|
+| `SCAAR_symptom_to_ecg_min` | Symptom onset | Diagnostic ECG (first medical contact) |
+| `SCAAR_ecg_to_puncture_min` | Diagnostic ECG | Arterial puncture |
+| `SCAAR_ecg_to_wire_min` | Diagnostic ECG | Wire crossing (recorded for STEMI) |
+| `SCAAR_symptom_to_puncture_min` | Symptom onset | Arterial puncture |
+| `SCAAR_symptom_to_wire_min` | Symptom onset | Wire crossing (total ischaemic time) |
+| `SCAAR_symptom_onset_missing` | — | `SYMPTOM_ONSET_MISSING` as recorded |
+
+## Background variables from Statistics Sweden
+
+`tj_lev_grunduppg` is time-invariant and joined on `LopNr` alone. RTB and LISA are yearly and joined on `LopNr` and a year. Where a person has more than one row for the same key, a value is kept when the rows agree and set to NA when they disagree.
+
+A person can change personnummer, and a personnummer can be reused. SCB left both rows in the delivery; the pipelines keep the `SenPNr` = 1 row and carry the flags, in **both datasets**, for studies to act on. No rows are dropped on account of them.
+
+| Variable | Source | Definition |
+|---|---|---|
+| `SenPNr` | `tj_lev_grunduppg` | 1 for the latest personnummer. The output always holds this row |
+| `n_grunduppg_rows` | `tj_lev_grunduppg` | Rows the person had, so 2 after a change of personnummer |
+| `AterPNr` | `tj_lev_grunduppg` | 1 if SCB judges the personnummer to have been used by more than one person, so register data from before the reuse may belong to someone else |
+| `FelSenPNr` | `tj_lev_grunduppg` | 1 if the latest personnummer is incorrect or incomplete |
+
+The rest are in the case–comparator dataset only.
+
+| Variable | Source | Definition |
+|---|---|---|
+| `UtlSvBakg`, `FodelselandGrp` | `tj_lev_grunduppg` | Foreign/Swedish background, country-of-birth group |
+| `Born_abroad`, `Birth_region`, `Birth_country_group` | derived | Born abroad (0/1); region of birth (Sweden, other Nordic countries, rest of Europe, outside Europe); and SCB's eleven country groups for studies that need them. In both cohorts. Coded as integers; `label_categories()` turns them into labelled factors |
+| `Ovriga_AMI_IV` | `tj_lev_grunduppg` | Other AMI IV study participation flag |
+| `is_comparator_at_any_time` | `tj_lev_grunduppg` | SCB's `Kontroll`: was ever selected as a comparator |
+| `Civil`, `Forsamling`, `Kommun` | RTB | Civil status, parish and municipality on 31 December of `RTB_year` |
+| `Civil_cat` | RTB | Civil status in `RTB_year` in four groups: married or registered partner, unmarried, divorced, widowed. RTB changed from digit to letter codes in 1998; both are mapped. In both cohorts |
+| `RTB_year` | derived | The RTB year used: the year **before** the index date, the last snapshot before index (the index year's snapshot is taken after the index date and leaves out everyone who died that year), capped at the latest RTB year in the data. RTB runs to 2021 in v4, so every index date up to 2022 uses the year before it; index dates before the first RTB year in the data have no RTB year |
+| `DispInk*` | LISA | Disposable income, individual and family, in `LISA_year`. The column names changed in 2004 and all variants are kept, so a year in which a column did not exist is NA |
+| `DispInk_harm`, `DispInkFam_harm`, `DispInkKE_harm` | LISA | Disposable income in `LISA_year`, individual and family (SCB's new definition from 2004, the old one before), and family per consumption unit (adjusted for household size, one scale from 1998). Kept as amounts: studies make their own categories. In both cohorts |
+| `Education_level`, `Education_3cat` | LISA | Highest education, levels 1–7 and three groups (compulsory, upper secondary, post-secondary), from the latest year up to the year before index with a known level (`Education_year`). In both cohorts |
+| `LISA_year` | derived | The LISA year the income is taken from: the year **before** the index date, because a year's income is final only once the year has ended, capped at the latest LISA year in the data. LISA ends in 2020 in v4 and index dates in early 2022, so index dates in 2021 and 2022 use 2020, and index dates before 1991 have no LISA year |
+
+## Index registration (RIKSHIA)
+
+```{r}
+#| output: asis
+lines <- readLines(file.path(project_root(), "docs", "data_dictionary.md"), warn = FALSE)
+start <- grep("^### Record structure \\(RIKSHIA\\)", lines)
+end <- c(grep("^### ", lines), length(lines) + 1)
+end <- end[end > start][1] - 1
+cat(lines[(start + 1):end], sep = "\n")
+```
+
+## Laboratory at admission (RIKSHIA)
+
+```{r}
+#| output: asis
+lines <- readLines(file.path(project_root(), "docs", "data_dictionary.md"), warn = FALSE)
+start <- grep("^### Laboratory at admission \\(RIKSHIA\\)", lines)
+end <- c(grep("^### ", lines), length(lines) + 1)
+end <- end[end > start][1] - 1
+cat(lines[(start + 1):end], sep = "\n")
+```
+
+## Death and follow-up
+
+```{r}
+#| output: asis
+lines <- readLines(file.path(project_root(), "docs", "data_dictionary.md"), warn = FALSE)
+start <- grep("^### Death \\(DORS\\)", lines)
+end <- grep("^### ", lines)
+end <- end[end > start][1] - 1
+cat(lines[(start + 1):end], sep = "\n")
+```
+
+Outcome variables are described on the [Outcomes](outcomes.qmd) page.
+
+## Prior coronary events (`PRIOR_*`)
+
+Not part of the datasets above: `add_prior_coronary_flags()` is a building block for studies that need cases and comparators to be free of known coronary disease at the index date, under the same rules. An event counts as prior when its date is before the index date minus `gap_days`, which lets a stay ending just before the index date count as part of the index episode instead of as a prior event.
+
+```{r}
+prior <- resource("prior_coronary")
+md_table(data.frame(
+  Variable = paste0("`PRIOR_", prior$variable_name, "`"),
+  Source = ifelse(prior$source == "par_operation", "PAR operation codes (KVÅ)", "PAR diagnoses"),
+  Codes = chips(prior$pattern),
+  Description = prior$description,
+  check.names = FALSE
+))
+```
+
+`PRIOR_scaar_procedure` adds any earlier SCAAR registration (date `INTERDAT`) and `PRIOR_rikshia_admission` any earlier RIKSHIA registration with an AMI code (I21, I22, ICD-9 410; other registrations such as angina are not counted); `PRIOR_any` is 1 if any flag is. The PAR operation-code layout and the KVÅ ranges for PCI (`FNG`) and CABG (`FNA`–`FNF`) still have to be confirmed against the delivered files.
+
+`Z951` and `Z955` are removed by the masking in the current delivery, so `PRIOR_revasc_status` is always 0 and a prior revascularisation is found only through the KVÅ codes and SCAAR.
+
+## SCAAR procedure table
+
+One row per angiography/PCI registration (`TAMI4_scaar_procedures.parquet`). Codes are kept as recorded; codes labelled unknown (*Okänt*) become NA, as do values on procedures before the field existed. Codings are from the SWEDEHEART variable list.
+
+```{r}
+#| column: page
+procedure_fields <- utils::read.csv(
+  file.path(project_root(), "resources", "scaar_procedure_fields.csv"),
+  stringsAsFactors = FALSE, na.strings = "", colClasses = "character"
+)
+md_table(data.frame(
+  Variable = paste0("`", procedure_fields$name, "`"),
+  `SCAAR field` = paste0("`", procedure_fields$raw_field, "`"),
+  Label = procedure_fields$label,
+  Coding = ifelse(is.na(procedure_fields$coding), "", gsub("|", " · ", procedure_fields$coding, fixed = TRUE)),
+  `From` = ifelse(is.na(procedure_fields$valid_from), "", procedure_fields$valid_from),
+  check.names = FALSE
+))
+```
+
+## SCAAR coronary CT table
+
+One row per coronary CT angiography (`TAMI4_scaar_ct_examinations.parquet`), same rules as the procedure table.
+
+```{r}
+#| column: page
+ct_fields <- utils::read.csv(
+  file.path(project_root(), "resources", "scaar_ct_fields.csv"),
+  stringsAsFactors = FALSE, na.strings = "", colClasses = "character"
+)
+md_table(data.frame(
+  Variable = paste0("`", ct_fields$name, "`"),
+  `SCAAR field` = paste0("`", ct_fields$raw_field, "`"),
+  Label = ct_fields$label,
+  Coding = ifelse(is.na(ct_fields$coding), "", gsub("|", " · ", ct_fields$coding, fixed = TRUE)),
+  `From` = ifelse(is.na(ct_fields$valid_from), "", ct_fields$valid_from),
+  check.names = FALSE
+))
+```

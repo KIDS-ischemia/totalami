@@ -1,0 +1,5 @@
+variable_name,source,pattern,description,notes
+mi,par_diagnosis,I21|I22|410,Prior acute myocardial infarction,"ICD-10 I21/I22; ICD-8 and ICD-9 410. Prefix match in any diagnosis position. No era window is needed: ICD-10 codes start with a letter, so 410 cannot match them. ICD-7 (420,1; before 1969) is not included."
+revasc_status,par_diagnosis,Z951|Z955,Status after coronary bypass or coronary angioplasty,ICD-10 only (from 1997)
+pci,par_operation,FNG,Percutaneous coronary intervention,KVÅ (PAR from 1997). Earlier PCI is captured by SCAAR. To be confirmed.
+cabg,par_operation,FNA|FNB|FNC|FND|FNE|FNF,Coronary artery bypass surgery,KVÅ FNA-FNF. Code ranges to be confirmed against the KVÅ version used. Pre-1997 operation codes are not covered.

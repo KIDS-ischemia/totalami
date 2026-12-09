@@ -1,0 +1,11 @@
+# The documentation site is built by GitHub Actions with its own packages;
+# its .qmd files should not add knitr/rmarkdown/htmltools to the project library.
+site/
+
+# Local exploratory scripts are Git-ignored and are not part of the project;
+# packages they load should not count as project dependencies.
+exploratory/
+
+# Temporary files (R and DuckDB spill folders on the server); can be large.
+.tmp/
+tmp/

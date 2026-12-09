@@ -1,0 +1,24 @@
+# config.yaml — local data paths (NOT committed to Git)
+#
+# Copy this file to config.yaml and fill in the paths for your machine.
+# Each path should point to the relevant directory on the slow data disk.
+
+paths:
+  raw:     "/path/to/registries/raw/"
+  parquet: "/path/to/registries/parquet/"
+  derived: "/path/to/registries/derived/"
+  # Administrative end of follow-up (YYYY-MM-DD). Set it to the last date
+  # covered by the death and emigration data in the current delivery.
+  end_of_followup: "2024-10-31"
+
+# DuckDB resource limits for this machine (optional; environment variables
+# DUCKDB_MEMORY_LIMIT, DUCKDB_THREADS and DUCKDB_TEMP_DIR override these).
+# Without this section the code uses 8GB, 4 threads and a folder in R's temp
+# directory. Example for a shared server, with your share of its memory and
+# cores, a local scratch disk, and the data on a network mount:
+#
+# duckdb:
+#   memory_limit: "20GB"
+#   threads: 12
+#   temp_dir: "/path/to/local/scratch/duckdb_tmp"
+#   refuse_temp_under: ["/path/to/network/mount"]

@@ -1,0 +1,55 @@
+# Local config — contains machine-specific paths
+config.yaml
+
+# Data files — blocked globally regardless of location
+**/*.sas7bdat
+**/*.csv
+**/*.parquet
+**/*.rds
+
+# Outputs computed from the registry data (counts, QC notes, checks): never
+# committed. Only the files re-allowed below are tracked in resources/metadata.
+resources/metadata/*
+derived/
+data/
+output/
+**/qc/
+**/summary.txt
+
+# Exceptions: small lookup tables committed to the repo
+!resources/*.csv
+!resources/metadata/code_masking_check.csv
+!resources/metadata/variable_availability.csv
+!resources/metadata/dataset_summary.yaml
+
+# renv local library
+renv/library/
+renv/staging/
+
+# R session artefacts
+.Rhistory
+.RData
+
+# Exploratory analysis scripts (not committed)
+exploratory/**
+!exploratory/.gitkeep
+!exploratory/README.md
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# tmp
+tmp/
+.tmp/
+
+# .github: keep local files out, but track the CI workflows
+.github/*
+!.github/workflows/
+!.github/pull_request_template.md
+!.github/ISSUE_TEMPLATE/
+
+# Quarto site build output
+site/_site/
+site/.quarto/
+site/**/*_files/

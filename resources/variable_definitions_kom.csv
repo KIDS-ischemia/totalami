@@ -1,0 +1,33 @@
+variable_name,source,pattern,date_rule,description,old_definition,notes
+kom_stroke,par_diagnosis,I6[0-4]|43[0-6],discharged_before_index,Stroke,"Stroke: I60-I64; ICD-9 430-436",
+kom_renal_failure,par_diagnosis,N1[7-9]|58[4-6]|N990|O084|I120|I131|I132|T795|P960,discharged_before_index,Renal failure,"Njursvikt: N17-N19, N990, O084, I120, I131, I132, T795, P960; ICD-9 584-586",
+kom_copd,par_diagnosis,J4[1-4]|49[12]|496,admitted_up_to_index,Chronic obstructive pulmonary disease,"KOL: J41-J44; ICD-9 491-492, 496",Chronic disease: the index stay counts. Uses the corrected definition in the old document.
+kom_dementia,par_diagnosis,G30|G31|290|294B,admitted_up_to_index,Dementia,"Demens: G30, G31; ICD-9 290, 294B",Chronic disease: the index stay counts.
+kom_heart_failure,par_diagnosis,I50|428|K761|I971|I130|I132|I110|P290,discharged_before_index,Heart failure,"Hjärtsvikt: I50, K761, I971, I130, I132, I110, P290; ICD-9 428",
+kom_mi,par_diagnosis,I2[1-3]|410|412,discharged_before_index,Myocardial infarction,"Hjärtinfarkt: I21, I22, I23; ICD-9 410, 412",
+kom_diabetes,par_diagnosis,E1[0-4]|250,admitted_up_to_index,Diabetes,"Diabetes: E10-E14; ICD-9 250",Chronic disease: the index stay counts.
+kom_pad,par_diagnosis,I7[0-3]|44[0-3],discharged_before_index,Peripheral artery disease,"Perifer kärlsjukdom: I70-I73; ICD-9 440-443",
+kom_cancer,par_diagnosis,C[0-8][0-9]|C9[0-7]|1[4-9][0-9]|20[0-8],discharged_before_index,Malignant neoplasm (any),"Cancer: C14-C20","Deliberate deviation from the old TOTAL-AMI definition (C14-C20): all malignancies, ICD-10 C00-C97 and ICD-9 140-208, as decided by the project lead."
+kom_dialysis,par_diagnosis,Z49|V56A|V45B|Z992,discharged_before_index,Dialysis,"Dialys: Z49, Z992; ICD-9 V56A, V45B",Also set from operation codes (next row); the flag is 1 if either source matches.
+kom_dialysis,par_operation,V9200|V9211|V9212|V9531|V9532|9200|9211|9212|9531|9532,discharged_before_index,Dialysis,"Dialys (op): V9200, V9211, V9212, V9531, V9532, 9200, 9211, 9212, 9531, 9532",Operation codes; the flag is 1 if either source matches.
+kom_bleeding_narrow,par_diagnosis,43[0-2]|578|I6[0-2]|285B|456A|530H|531[ACEG]|532[ACEG]|533[ACEG]|534[ACEG]|569D|D629|I850|K226|K25[0246]|K26[0246]|K27[0246]|K28[0246]|K290|K625|K92[0-2],discharged_before_index,Bleeding (narrow definition),"Blödning_smal: I60-I62, D629, I850, K226, K25-K28 (0, 2, 4, 6), K290, K625, K920-K922; ICD-9 430-432, 578, 285B, 456A, 530H, 531-534 (A, C, E, G), 569D",Old name blodning_smal.
+kom_hypertension,par_diagnosis,I1[0-5]|40[1-5],discharged_before_index,Hypertension,"Hypertoni: I10-I15; ICD-9 401-405",
+kom_af,par_diagnosis,I48|427D,discharged_before_index,Atrial fibrillation or flutter,"Förmaksflimmer: I48; ICD-9 4273","Deviation from the old document, which writes ICD-9 4273: Swedish ICD-9 writes 427.3 as 427D, which is used here (confirmed by the project lead)."
+kom_ischemic_stroke,par_diagnosis,I63|43[34],discharged_before_index,Ischaemic stroke,"Ischemisk stroke: I63; ICD-9 433-434",
+kom_unspecified_stroke,par_diagnosis,I64|436,discharged_before_index,Stroke not specified as haemorrhage or infarction,"Ospecificerad stroke: I64; ICD-9 436",
+kom_hemorrhagic_stroke,par_diagnosis,I6[0-2]|43[0-2],discharged_before_index,Haemorrhagic stroke,"Hemorragisk stroke: I60-I62; ICD-9 430-432",
+kom_tia,par_diagnosis,G45|435,discharged_before_index,Transient ischaemic attack,"TIA: G45; ICD-9 435",
+kom_peripheral_emboli,par_diagnosis,I74,discharged_before_index,Arterial embolism and thrombosis,"Perifer emboli: I74",ICD-10 only in the old document.
+kom_pulmonary_embolism,par_diagnosis,I26,discharged_before_index,Pulmonary embolism,"Lungemboli: I26",ICD-10 only in the old document.
+kom_dvt,par_diagnosis,I80[12],discharged_before_index,Deep vein thrombosis,"DVT: I801, I802",ICD-10 only in the old document.
+kom_platelet_coag_defect,par_diagnosis,D6[5-9],discharged_before_index,Coagulation defects and other haemorrhagic conditions,"Trombocyt-/koagulationsdefekt: D65-D69",ICD-10 only in the old document.
+kom_vascular_disease,par_diagnosis,I21|I252|I7[0-3],discharged_before_index,Vascular disease (MI or peripheral artery disease),"Vaskulär sjukdom: I21, I252, I70-I73",ICD-10 only in the old document.
+kom_liver_disease,par_diagnosis,K7[0-7],discharged_before_index,Liver disease,"Leversjukdom: K70-K77",ICD-10 only in the old document.
+kom_inflammatory_polyarthropathy,par_diagnosis,M0[5-9]|M1[0-4],discharged_before_index,Inflammatory polyarthropathy,"Inflammatorisk polyartropati: M05-M14",ICD-10 only in the old document.
+kom_thyroid_disease,par_diagnosis,E0[0-7],discharged_before_index,Thyroid disease,"Tyreoideasjukdom: E00-E07",ICD-10 only in the old document.
+kom_gi_bleeding,par_diagnosis,I850|K226|K25[0246]|K26[0246]|K27[0246]|K28[0246]|K290|K625|K661|K92[0-2],discharged_before_index,Gastrointestinal bleeding,"GI-blödning: I850, K226, K25-K28 (0, 2, 4, 6), K290, K625, K661, K920-K922",ICD-10 only in the old document.
+kom_urological_bleeding,par_diagnosis,N02|R31,discharged_before_index,Urological bleeding,"Urologisk blödning: N02, R310, R311, R318","Deviation from the old document: all of R31 is used, because Swedish PAR records haematuria as R319 (R319A, R319B), never R310, R311 or R318 (checked on the delivered data 2026-10-09). ICD-10 only in the old document."
+kom_pulmonary_bleeding,par_diagnosis,R04[0-2]|R04[89],discharged_before_index,Bleeding from the respiratory tract,"Lungblödning: R040-R042, R048, R049",ICD-10 only in the old document.
+kom_other_bleeding,par_diagnosis,R58|T810|I983|D629,discharged_before_index,Other bleeding,"Annan blödning: R58, T810, I983, D629",ICD-10 only in the old document.
+kom_cabg,par_operation,FN[A-F]|FN[H-W]|3065|3066|3068|3092|3105|3127|3158,discharged_before_index,Coronary artery bypass surgery,"CABG: FNA-FNF, FNH-FNW; KOP 3065, 3066, 3068, 3092, 3105, 3127, 3158",Operation codes: KVÅ and older KOP codes.
+kom_pci,par_operation,FNG0[0-6]|3080,discharged_before_index,Percutaneous coronary intervention,"PCI: FNG00-FNG06; KOP 3080",Operation codes: KVÅ and older KOP codes.

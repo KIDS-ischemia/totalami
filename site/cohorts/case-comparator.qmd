@@ -1,0 +1,83 @@
+---
+title: "Case–comparator cohort"
+---
+
+```{r}
+source("../_common.R")
+```
+
+## At a glance
+
+```{r}
+#| output: asis
+s <- dataset_summary()
+cc <- s$case_comparator
+key_figures(list(
+  "cases" = fmt_count(cc$cases),
+  "comparators" = fmt_count(cc$comparators),
+  "comparators per case" = format(cc$comparators_per_case, nsmall = 1),
+  "persons (some are both)" = fmt_count(cc$persons),
+  "index years" = paste(cc$years, collapse = "–")
+))
+year_bars(list(cases = cc$cases_by_year), "Cases per index year.")
+cat(sprintf('<p class="counts-note">%s. %s cases have an index year outside the period shown, most with the placeholder date 1969-01-01 (<code>case_without_rikshia</code>).</p>',
+            counts_note(s), fmt_count(cc$cases_by_year$other_or_missing)))
+```
+
+```{=html}
+<div class="notice">
+<p class="notice-title">Different rule for three comorbidity flags in this dataset</p>
+<p>Here the index stay never counts for a comorbidity flag. In the RIKSHIA cohort the chronic-disease flags <code>kom_copd</code>, <code>kom_dementia</code> and <code>kom_diabetes</code> count a diagnosis recorded during the index stay. Cases have a hospital stay on the index date and comparators do not, so that rule would give cases more chances to have the diagnosis recorded. In this dataset the three flags use stays that ended before the index date and are named <code>kom_copd_before_index</code>, <code>kom_dementia_before_index</code> and <code>kom_diabetes_before_index</code>; the names without the suffix do not exist here. All other <code>kom_*</code> flags use the same rule in both datasets.</p>
+</div>
+```
+
+How the dataset is assembled. The steps below the diagram give the rules in full.
+
+```{=html}
+<div class="flow">
+
+<div class="flow-row"><div class="flow-box source">
+<span class="flow-name">Matching file <code>tj_lev_kopplkontroller</code></span>
+<span class="flow-note">One row per matched pair: the case, one comparator and the case's index date <code>Datum</code>.</span>
+</div></div>
+
+<p class="flow-step">Pivoted so that each person has a row of their own, with <code>MatchId</code> = <code>&lt;LopNr&gt;_&lt;Datum&gt;</code> tying a comparator back to its case.</p>
+
+<div class="flow-row split">
+<div class="flow-box">
+<span class="flow-name">Cases · <code>Fall = 1</code></span>
+<span class="flow-note">One row per case and index date. SCB selected the person's first AMI registration in RIKSHIA. A small number of cases have no RIKSHIA registration on their index date; <code>case_without_rikshia</code> marks every row of those sets so a study can drop the case and its comparators together.</span>
+</div>
+<div class="flow-box">
+<span class="flow-name">Comparators · <code>Fall = 0</code></span>
+<span class="flow-note">Up to five per case, numbered in <code>Sekvens</code>. Each one carries the index date of its case.</span>
+</div>
+</div>
+
+<p class="flow-step">Every row, case or comparator, then gets the same variables under the same rules, each one measured from that row's index date.</p>
+
+<div class="flow-row"><div class="flow-box">
+<span class="flow-name">Baseline and events</span>
+<span class="flow-note">PAR diagnoses and the Charlson index · dispensed drugs from LMR · diabetes and hypertension · death and cause of death from DORS · emigration from <code>tj_lev_senutv</code> · background variables from <code>tj_lev_grunduppg</code>, RTB and LISA · outcomes after index.</span>
+</div></div>
+
+<p class="flow-step"><code>CensorDate</code> is the earliest of death, first emigration after index and the end of follow-up; follow-up time and every event indicator are measured against it.</p>
+
+<div class="flow-row">
+<div class="flow-box output">
+<span class="flow-name">Analysis set · <code>TAMI4_case_control_analysis_set.parquet</code></span>
+<span class="flow-note">One row per person and matched set: cases and comparators together.</span>
+</div>
+<div class="flow-box output">
+<span class="flow-name">RIKSHIA records · <code>TAMI4_case_control_rikshia.parquet</code></span>
+<span class="flow-note">The ~860 RIKSHIA columns, one row per case admission. Joined to the analysis set on <code>LopNr</code> + <code>Datum</code> when a study needs them.</span>
+</div>
+</div>
+
+</div>
+```
+
+```{r}
+#| output: asis
+include_doc("case_comparator_pipeline.md")
+```

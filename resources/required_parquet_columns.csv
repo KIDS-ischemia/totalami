@@ -1,0 +1,235 @@
+registry,table,column,used_by,notes
+totalami,kopplkontroller,LopNr,case_comparator,
+totalami,kopplkontroller,Datum,case_comparator,
+totalami,kopplkontroller,LopNrKontroll,case_comparator,
+totalami,kopplkontroller,Sekvens,case_comparator,
+totalami,kopplkontroller,FoddAr,case_comparator,
+totalami,kopplkontroller,Kon,case_comparator,
+totalami,kopplkontroller,Lan,case_comparator,
+totalami,senutv,LopNr,case_comparator; rikshia,Emigration date (censoring)
+totalami,senutv,SenUtvDatum,case_comparator; rikshia,Emigration date (censoring)
+totalami,grunduppg,LopNr,case_comparator; rikshia,case_comparator carries all other columns; rikshia takes AterPNr/SenPNr/FelSenPNr when present
+totalami,grunduppg,Kontroll,case_comparator,All other columns are carried through
+rikshia,main,LopNr,rikshia; case_comparator; add_scaar_flags; link_first_scaar_to_rikshia,
+rikshia,main,ADMISSION_DATE,rikshia; case_comparator; add_scaar_flags; link_first_scaar_to_rikshia,
+rikshia,main,DISCHARGE_DATE,rikshia; case_comparator; add_scaar_flags; link_first_scaar_to_rikshia,
+rikshia,main,sos_mceid,rikshia; add_scaar_flags; add_scaar_delay_times; link_first_scaar_to_rikshia,Care-episode id; links SCAAR procedures to the registration (optional: date window only without it)
+rikshia,main,TRANSFERREDPATIENT,add_outcome_dates,How the patient came in; transfers from another hospital or unit are not new AMIs (optional: not excluded without it)
+rikshia,main,D_S_CREATININ,add_creatinine_egfr,UCR's copy of the first creatinine sample
+rikshia,main,D_CREATDATE,add_creatinine_egfr,Date of that sample
+scaar,procedures,LopNr,add_scaar_flags; link_first_scaar_to_rikshia; add_prior_coronary_flags,
+scaar,procedures,INTERDAT,add_scaar_flags; link_first_scaar_to_rikshia; add_prior_coronary_flags,
+scaar,procedures,REGTYP,add_scaar_flags; add_scaar_delay_times,"Procedure type: 1 angio, 2 PCI, 3 angio + PCI"
+scaar,procedures,INDIKATION,add_scaar_flags,
+par_ov,main,LopNr,add_kom_flags; add_charlson_index; add_prior_coronary_flags,
+par_ov,main,INDATUMA,add_kom_flags; add_charlson_index; add_prior_coronary_flags,
+par_ov,main,HDIA,add_kom_flags; add_charlson_index; add_prior_coronary_flags,All 31 diagnosis columns are unpivoted
+par_ov,main,DIA1,add_kom_flags; add_charlson_index; add_prior_coronary_flags,All 31 diagnosis columns are unpivoted
+par_ov,main,DIA2,add_kom_flags; add_charlson_index; add_prior_coronary_flags,All 31 diagnosis columns are unpivoted
+par_ov,main,DIA3,add_kom_flags; add_charlson_index; add_prior_coronary_flags,All 31 diagnosis columns are unpivoted
+par_ov,main,DIA4,add_kom_flags; add_charlson_index; add_prior_coronary_flags,All 31 diagnosis columns are unpivoted
+par_ov,main,DIA5,add_kom_flags; add_charlson_index; add_prior_coronary_flags,All 31 diagnosis columns are unpivoted
+par_ov,main,DIA6,add_kom_flags; add_charlson_index; add_prior_coronary_flags,All 31 diagnosis columns are unpivoted
+par_ov,main,DIA7,add_kom_flags; add_charlson_index; add_prior_coronary_flags,All 31 diagnosis columns are unpivoted
+par_ov,main,DIA8,add_kom_flags; add_charlson_index; add_prior_coronary_flags,All 31 diagnosis columns are unpivoted
+par_ov,main,DIA9,add_kom_flags; add_charlson_index; add_prior_coronary_flags,All 31 diagnosis columns are unpivoted
+par_ov,main,DIA10,add_kom_flags; add_charlson_index; add_prior_coronary_flags,All 31 diagnosis columns are unpivoted
+par_ov,main,DIA11,add_kom_flags; add_charlson_index; add_prior_coronary_flags,All 31 diagnosis columns are unpivoted
+par_ov,main,DIA12,add_kom_flags; add_charlson_index; add_prior_coronary_flags,All 31 diagnosis columns are unpivoted
+par_ov,main,DIA13,add_kom_flags; add_charlson_index; add_prior_coronary_flags,All 31 diagnosis columns are unpivoted
+par_ov,main,DIA14,add_kom_flags; add_charlson_index; add_prior_coronary_flags,All 31 diagnosis columns are unpivoted
+par_ov,main,DIA15,add_kom_flags; add_charlson_index; add_prior_coronary_flags,All 31 diagnosis columns are unpivoted
+par_ov,main,DIA16,add_kom_flags; add_charlson_index; add_prior_coronary_flags,All 31 diagnosis columns are unpivoted
+par_ov,main,DIA17,add_kom_flags; add_charlson_index; add_prior_coronary_flags,All 31 diagnosis columns are unpivoted
+par_ov,main,DIA18,add_kom_flags; add_charlson_index; add_prior_coronary_flags,All 31 diagnosis columns are unpivoted
+par_ov,main,DIA19,add_kom_flags; add_charlson_index; add_prior_coronary_flags,All 31 diagnosis columns are unpivoted
+par_ov,main,DIA20,add_kom_flags; add_charlson_index; add_prior_coronary_flags,All 31 diagnosis columns are unpivoted
+par_ov,main,DIA21,add_kom_flags; add_charlson_index; add_prior_coronary_flags,All 31 diagnosis columns are unpivoted
+par_ov,main,DIA22,add_kom_flags; add_charlson_index; add_prior_coronary_flags,All 31 diagnosis columns are unpivoted
+par_ov,main,DIA23,add_kom_flags; add_charlson_index; add_prior_coronary_flags,All 31 diagnosis columns are unpivoted
+par_ov,main,DIA24,add_kom_flags; add_charlson_index; add_prior_coronary_flags,All 31 diagnosis columns are unpivoted
+par_ov,main,DIA25,add_kom_flags; add_charlson_index; add_prior_coronary_flags,All 31 diagnosis columns are unpivoted
+par_ov,main,DIA26,add_kom_flags; add_charlson_index; add_prior_coronary_flags,All 31 diagnosis columns are unpivoted
+par_ov,main,DIA27,add_kom_flags; add_charlson_index; add_prior_coronary_flags,All 31 diagnosis columns are unpivoted
+par_ov,main,DIA28,add_kom_flags; add_charlson_index; add_prior_coronary_flags,All 31 diagnosis columns are unpivoted
+par_ov,main,DIA29,add_kom_flags; add_charlson_index; add_prior_coronary_flags,All 31 diagnosis columns are unpivoted
+par_ov,main,DIA30,add_kom_flags; add_charlson_index; add_prior_coronary_flags,All 31 diagnosis columns are unpivoted
+par_ov,main,OP|OP1,add_kom_flags; add_prior_coronary_flags,"Operation codes: one space-separated OP column, or OP1, OP2, ..."
+par_sv,main,LopNr,add_kom_flags; add_charlson_index; add_prior_coronary_flags,
+par_sv,main,INDATUMA,add_kom_flags; add_charlson_index; add_prior_coronary_flags,
+par_sv,main,UTDATUMA,add_kom_flags; add_charlson_index; add_prior_coronary_flags,Discharge date; outpatient visits use INDATUMA
+par_sv,main,HDIA,add_kom_flags; add_charlson_index; add_prior_coronary_flags,All 31 diagnosis columns are unpivoted
+par_sv,main,DIA1,add_kom_flags; add_charlson_index; add_prior_coronary_flags,All 31 diagnosis columns are unpivoted
+par_sv,main,DIA2,add_kom_flags; add_charlson_index; add_prior_coronary_flags,All 31 diagnosis columns are unpivoted
+par_sv,main,DIA3,add_kom_flags; add_charlson_index; add_prior_coronary_flags,All 31 diagnosis columns are unpivoted
+par_sv,main,DIA4,add_kom_flags; add_charlson_index; add_prior_coronary_flags,All 31 diagnosis columns are unpivoted
+par_sv,main,DIA5,add_kom_flags; add_charlson_index; add_prior_coronary_flags,All 31 diagnosis columns are unpivoted
+par_sv,main,DIA6,add_kom_flags; add_charlson_index; add_prior_coronary_flags,All 31 diagnosis columns are unpivoted
+par_sv,main,DIA7,add_kom_flags; add_charlson_index; add_prior_coronary_flags,All 31 diagnosis columns are unpivoted
+par_sv,main,DIA8,add_kom_flags; add_charlson_index; add_prior_coronary_flags,All 31 diagnosis columns are unpivoted
+par_sv,main,DIA9,add_kom_flags; add_charlson_index; add_prior_coronary_flags,All 31 diagnosis columns are unpivoted
+par_sv,main,DIA10,add_kom_flags; add_charlson_index; add_prior_coronary_flags,All 31 diagnosis columns are unpivoted
+par_sv,main,DIA11,add_kom_flags; add_charlson_index; add_prior_coronary_flags,All 31 diagnosis columns are unpivoted
+par_sv,main,DIA12,add_kom_flags; add_charlson_index; add_prior_coronary_flags,All 31 diagnosis columns are unpivoted
+par_sv,main,DIA13,add_kom_flags; add_charlson_index; add_prior_coronary_flags,All 31 diagnosis columns are unpivoted
+par_sv,main,DIA14,add_kom_flags; add_charlson_index; add_prior_coronary_flags,All 31 diagnosis columns are unpivoted
+par_sv,main,DIA15,add_kom_flags; add_charlson_index; add_prior_coronary_flags,All 31 diagnosis columns are unpivoted
+par_sv,main,DIA16,add_kom_flags; add_charlson_index; add_prior_coronary_flags,All 31 diagnosis columns are unpivoted
+par_sv,main,DIA17,add_kom_flags; add_charlson_index; add_prior_coronary_flags,All 31 diagnosis columns are unpivoted
+par_sv,main,DIA18,add_kom_flags; add_charlson_index; add_prior_coronary_flags,All 31 diagnosis columns are unpivoted
+par_sv,main,DIA19,add_kom_flags; add_charlson_index; add_prior_coronary_flags,All 31 diagnosis columns are unpivoted
+par_sv,main,DIA20,add_kom_flags; add_charlson_index; add_prior_coronary_flags,All 31 diagnosis columns are unpivoted
+par_sv,main,DIA21,add_kom_flags; add_charlson_index; add_prior_coronary_flags,All 31 diagnosis columns are unpivoted
+par_sv,main,DIA22,add_kom_flags; add_charlson_index; add_prior_coronary_flags,All 31 diagnosis columns are unpivoted
+par_sv,main,DIA23,add_kom_flags; add_charlson_index; add_prior_coronary_flags,All 31 diagnosis columns are unpivoted
+par_sv,main,DIA24,add_kom_flags; add_charlson_index; add_prior_coronary_flags,All 31 diagnosis columns are unpivoted
+par_sv,main,DIA25,add_kom_flags; add_charlson_index; add_prior_coronary_flags,All 31 diagnosis columns are unpivoted
+par_sv,main,DIA26,add_kom_flags; add_charlson_index; add_prior_coronary_flags,All 31 diagnosis columns are unpivoted
+par_sv,main,DIA27,add_kom_flags; add_charlson_index; add_prior_coronary_flags,All 31 diagnosis columns are unpivoted
+par_sv,main,DIA28,add_kom_flags; add_charlson_index; add_prior_coronary_flags,All 31 diagnosis columns are unpivoted
+par_sv,main,DIA29,add_kom_flags; add_charlson_index; add_prior_coronary_flags,All 31 diagnosis columns are unpivoted
+par_sv,main,DIA30,add_kom_flags; add_charlson_index; add_prior_coronary_flags,All 31 diagnosis columns are unpivoted
+par_sv,main,OP|OP1,add_kom_flags; add_prior_coronary_flags,"Operation codes: one space-separated OP column, or OP1, OP2, ..."
+lmr,main,LopNr,add_atc_flags,
+lmr,main,ATC,add_atc_flags,
+lmr,main,EDATUM,add_atc_flags,
+dors,main,LopNr,add_dors_death_dates,
+dors,main,DODSDAT,add_dors_death_dates,
+dors,main,ULORSAK,add_dors_death_dates,
+rtb,,LopNr,case_comparator (register_rtb),Yearly files; Alder and Alderslut must each exist in at least one year
+rtb,,Alder,case_comparator (register_rtb),Yearly files; Alder and Alderslut must each exist in at least one year
+rtb,,Alderslut,case_comparator (register_rtb),Yearly files; Alder and Alderslut must each exist in at least one year
+rtb,,Kon,case_comparator (register_rtb),Yearly files; Alder and Alderslut must each exist in at least one year
+rtb,,Civil,case_comparator (register_rtb),Yearly files; Alder and Alderslut must each exist in at least one year
+rtb,,Forsamling,case_comparator (register_rtb),Yearly files; Alder and Alderslut must each exist in at least one year
+rtb,,Kommun,case_comparator (register_rtb),Yearly files; Alder and Alderslut must each exist in at least one year
+rtb,,Lan,case_comparator (register_rtb),Yearly files; Alder and Alderslut must each exist in at least one year
+lisa,,LopNr,case_comparator and rikshia (register_lisa),Yearly files; income column name varies by year
+lisa,,DispInk|DispInk04,case_comparator and rikshia (add_lisa_income),Yearly files; income column name varies by year
+lisa,,Sun2000niva_old|Sun2020Niva_Old,case_comparator and rikshia (add_education),Yearly files; education column name changed in 2019
+rikshia,main,DIAG1,add_index_ami_flags; add_outcome_dates,Raw discharge diagnoses: index AMI flags and new RIKSHIA AMIs in days 1-30
+rikshia,main,DIAG2,add_index_ami_flags; add_outcome_dates,Raw discharge diagnoses: index AMI flags and new RIKSHIA AMIs in days 1-30
+rikshia,main,DIAG3,add_index_ami_flags; add_outcome_dates,Raw discharge diagnoses: index AMI flags and new RIKSHIA AMIs in days 1-30
+rikshia,main,DIAG4,add_index_ami_flags; add_outcome_dates,Raw discharge diagnoses: index AMI flags and new RIKSHIA AMIs in days 1-30
+rikshia,main,DIAG5,add_index_ami_flags; add_outcome_dates,Raw discharge diagnoses: index AMI flags and new RIKSHIA AMIs in days 1-30
+rikshia,main,DIAG6,add_index_ami_flags; add_outcome_dates,Raw discharge diagnoses: index AMI flags and new RIKSHIA AMIs in days 1-30
+rikshia,main,DIAG7,add_index_ami_flags; add_outcome_dates,Raw discharge diagnoses: index AMI flags and new RIKSHIA AMIs in days 1-30
+rikshia,main,DIAG8,add_index_ami_flags; add_outcome_dates,Raw discharge diagnoses: index AMI flags and new RIKSHIA AMIs in days 1-30
+rikshia,main,DIAG9,add_index_ami_flags; add_outcome_dates,Raw discharge diagnoses: index AMI flags and new RIKSHIA AMIs in days 1-30
+rikshia,main,DIAG10,add_index_ami_flags; add_outcome_dates,Raw discharge diagnoses: index AMI flags and new RIKSHIA AMIs in days 1-30
+rikshia,main,DIAG11,add_index_ami_flags; add_outcome_dates,Raw discharge diagnoses: index AMI flags and new RIKSHIA AMIs in days 1-30
+rikshia,main,DIAG12,add_index_ami_flags; add_outcome_dates,Raw discharge diagnoses: index AMI flags and new RIKSHIA AMIs in days 1-30
+rikshia,main,DIAG13,add_index_ami_flags; add_outcome_dates,Raw discharge diagnoses: index AMI flags and new RIKSHIA AMIs in days 1-30
+rikshia,main,DIAG14,add_index_ami_flags; add_outcome_dates,Raw discharge diagnoses: index AMI flags and new RIKSHIA AMIs in days 1-30
+rikshia,main,DIAG15,add_index_ami_flags; add_outcome_dates,Raw discharge diagnoses: index AMI flags and new RIKSHIA AMIs in days 1-30
+rikshia,main,DIAG16,add_index_ami_flags; add_outcome_dates,Raw discharge diagnoses: index AMI flags and new RIKSHIA AMIs in days 1-30
+rikshia,main,DIAG17,add_index_ami_flags; add_outcome_dates,Raw discharge diagnoses: index AMI flags and new RIKSHIA AMIs in days 1-30
+rikshia,main,DIAG18,add_index_ami_flags; add_outcome_dates,Raw discharge diagnoses: index AMI flags and new RIKSHIA AMIs in days 1-30
+rikshia,main,DIAG19,add_index_ami_flags; add_outcome_dates,Raw discharge diagnoses: index AMI flags and new RIKSHIA AMIs in days 1-30
+rikshia,main,DIAG20,add_index_ami_flags; add_outcome_dates,Raw discharge diagnoses: index AMI flags and new RIKSHIA AMIs in days 1-30
+rikshia,main,DIAG21,add_index_ami_flags; add_outcome_dates,Raw discharge diagnoses: index AMI flags and new RIKSHIA AMIs in days 1-30
+rikshia,main,DIAG22,add_index_ami_flags; add_outcome_dates,Raw discharge diagnoses: index AMI flags and new RIKSHIA AMIs in days 1-30
+rikshia,main,DIAG23,add_index_ami_flags; add_outcome_dates,Raw discharge diagnoses: index AMI flags and new RIKSHIA AMIs in days 1-30
+rikshia,main,DIAG24,add_index_ami_flags; add_outcome_dates,Raw discharge diagnoses: index AMI flags and new RIKSHIA AMIs in days 1-30
+rikshia,main,DIAG25,add_index_ami_flags; add_outcome_dates,Raw discharge diagnoses: index AMI flags and new RIKSHIA AMIs in days 1-30
+rikshia,main,DIAG26,add_index_ami_flags; add_outcome_dates,Raw discharge diagnoses: index AMI flags and new RIKSHIA AMIs in days 1-30
+rikshia,main,DIAG27,add_index_ami_flags; add_outcome_dates,Raw discharge diagnoses: index AMI flags and new RIKSHIA AMIs in days 1-30
+rikshia,main,DIAG28,add_index_ami_flags; add_outcome_dates,Raw discharge diagnoses: index AMI flags and new RIKSHIA AMIs in days 1-30
+rikshia,main,DIAG29,add_index_ami_flags; add_outcome_dates,Raw discharge diagnoses: index AMI flags and new RIKSHIA AMIs in days 1-30
+rikshia,main,DIAG30,add_index_ami_flags; add_outcome_dates,Raw discharge diagnoses: index AMI flags and new RIKSHIA AMIs in days 1-30
+rikshia,main,DIAG31,add_index_ami_flags; add_outcome_dates,Raw discharge diagnoses: index AMI flags and new RIKSHIA AMIs in days 1-30
+scaar,procedures,SYMPTOM_ONSET_DATE,add_scaar_delay_times,
+scaar,procedures,SYMPTOM_ONSET_TIME,add_scaar_delay_times,
+scaar,procedures,SYMPTOM_ONSET_MISSING,add_scaar_delay_times,
+scaar,procedures,PREHOSPITAL_ECG_DATE,add_scaar_delay_times,
+scaar,procedures,PREHOSPITAL_ECG_TIME,add_scaar_delay_times,
+scaar,procedures,STICKDAT,add_scaar_delay_times,
+scaar,procedures,STICKTID,add_scaar_delay_times,
+scaar,procedures,LEDPASSDAT,add_scaar_delay_times,
+scaar,procedures,LEDPASSTID,add_scaar_delay_times,
+scaar,procedures,sos_sid,build_scaar_procedures,
+scaar,procedures,sos_mceid,build_scaar_procedures,
+scaar,procedures,CENTREID,build_scaar_procedures,
+scaar,procedures,JOURTID,build_scaar_procedures,
+scaar,procedures,STAGEDPROCEDURE,build_scaar_procedures,
+scaar,procedures,TRANSFERREDPATIENT,build_scaar_procedures,
+scaar,procedures,HEIGHT,build_scaar_procedures,
+scaar,procedures,WEIGHT,build_scaar_procedures,
+scaar,procedures,SKREATININ,build_scaar_procedures,
+scaar,procedures,TIDINF,build_scaar_procedures,
+scaar,procedures,TIDPCI,build_scaar_procedures,
+scaar,procedures,TIDCABG,build_scaar_procedures,
+scaar,procedures,DIABETES,build_scaar_procedures,
+scaar,procedures,DIABETESINSULIN,build_scaar_procedures,
+scaar,procedures,SMOKING_STATUS,build_scaar_procedures,
+scaar,procedures,HYPERTON,build_scaar_procedures,
+scaar,procedures,HYPERLIP,build_scaar_procedures,
+scaar,procedures,PREVIOUS_STROKE,build_scaar_procedures,
+scaar,procedures,PAD,build_scaar_procedures,
+scaar,procedures,CSS,build_scaar_procedures,
+scaar,procedures,KILLIPKLASS,build_scaar_procedures,
+scaar,procedures,CARD,build_scaar_procedures,
+scaar,procedures,MYOKARD,build_scaar_procedures,
+scaar,procedures,STSEGSANK,build_scaar_procedures,
+scaar,procedures,PUNKT,build_scaar_procedures,
+scaar,procedures,FYND,build_scaar_procedures,
+scaar,procedures,CABG,build_scaar_procedures,
+scaar,procedures,STENOS,build_scaar_procedures,
+scaar,procedures,SCAD,build_scaar_procedures,
+scaar,procedures,STRESSKARDIOMYOPATI,build_scaar_procedures,
+scaar,procedures,PRIMBES,build_scaar_procedures,
+scaar,procedures,SEKBESLUT,build_scaar_procedures,
+scaar,procedures,SUCCESS,build_scaar_procedures,
+scaar,procedures,KOMPREV,build_scaar_procedures,
+scaar,procedures,ADJPUMP,build_scaar_procedures,
+scaar,procedures,ADJKAM,build_scaar_procedures,
+scaar,procedures,ADJTROMB,build_scaar_procedures,
+scaar,procedures,LABNEURO,build_scaar_procedures,
+scaar,procedures,LABPERF,build_scaar_procedures,
+scaar,procedures,LABTAMP,build_scaar_procedures,
+scaar,procedures,LABAKUTCABG,build_scaar_procedures,
+scaar,procedures,LABDODSFALL,build_scaar_procedures,
+scaar,procedures,LABPROCEDURDOD,build_scaar_procedures,
+scaar,procedures,AVDBLODNING,build_scaar_procedures,
+scaar,procedures,AVDBLODMAJOR,build_scaar_procedures,
+scaar,procedures,AVDNEURO,build_scaar_procedures,
+scaar,procedures,AVDNJURINSUFF,build_scaar_procedures,
+scaar,procedures,AVDHJARTINFARKT,build_scaar_procedures,
+scaar,procedures,AVDDODSFALL,build_scaar_procedures,
+scaar,procedures,AVDPROCEDURDOD,build_scaar_procedures,
+scaar,ct_procedures,LopNr,build_scaar_ct_examinations,
+scaar,ct_procedures,sos_sid,build_scaar_ct_examinations,
+scaar,ct_procedures,CENTREID,build_scaar_ct_examinations,
+scaar,ct_procedures,CTDAT,build_scaar_ct_examinations,
+scaar,ct_procedures,AKUTUNDERSOKNING,build_scaar_ct_examinations,
+scaar,ct_procedures,JOURTID,build_scaar_ct_examinations,
+scaar,ct_procedures,INDIKATION_MAIN,build_scaar_ct_examinations,
+scaar,ct_procedures,INDIKATION_1,build_scaar_ct_examinations,
+scaar,ct_procedures,INDIKATION,build_scaar_ct_examinations,
+scaar,ct_procedures,HEIGHT,build_scaar_ct_examinations,
+scaar,ct_procedures,WEIGHT,build_scaar_ct_examinations,
+scaar,ct_procedures,SKREATININ,build_scaar_ct_examinations,
+scaar,ct_procedures,TIDINF,build_scaar_ct_examinations,
+scaar,ct_procedures,TIDPCI,build_scaar_ct_examinations,
+scaar,ct_procedures,TIDCABG,build_scaar_ct_examinations,
+scaar,ct_procedures,DIABETES,build_scaar_ct_examinations,
+scaar,ct_procedures,DIABETESINSULIN,build_scaar_ct_examinations,
+scaar,ct_procedures,SMOKING_STATUS,build_scaar_ct_examinations,
+scaar,ct_procedures,HYPERTON,build_scaar_ct_examinations,
+scaar,ct_procedures,HYPERLIP,build_scaar_ct_examinations,
+scaar,ct_procedures,CALCIUMSCORE,build_scaar_ct_examinations,
+scaar,ct_procedures,CALCIUMSCORENOTDONE,build_scaar_ct_examinations,
+scaar,ct_procedures,KRANSKARLEJBEDOMDA,build_scaar_ct_examinations,
+scaar,ct_procedures,EJKONKLUSIVUND,build_scaar_ct_examinations,
+scaar,ct_procedures,AVSLUTHOGTCALCIUM,build_scaar_ct_examinations,
+scaar,ct_procedures,TATAST_STENOS_VESSEL,build_scaar_ct_examinations,
+scaar,ct_procedures,TATAST_STENOS_GRAD,build_scaar_ct_examinations,
+scaar,ct_procedures,VULNERABELT_PLACK,build_scaar_ct_examinations,
+scaar,ct_procedures,CABG,build_scaar_ct_examinations,
+scaar,ct_procedures,STENOS,build_scaar_ct_examinations,
+scaar,ct_procedures,ANOMALKARLANATOMI,build_scaar_ct_examinations,
+scaar,ct_procedures,CT_FFR_UTFORT,build_scaar_ct_examinations,
+scaar,ct_procedures,CT_PERFUSION_UTFORT,build_scaar_ct_examinations,
+scaar,ct_procedures,LVEF,build_scaar_ct_examinations,
+scaar,ct_procedures,LABALLERGIALLV,build_scaar_ct_examinations,
+scaar,ct_procedures,LABHEMO,build_scaar_ct_examinations,

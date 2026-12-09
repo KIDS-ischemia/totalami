@@ -1,0 +1,186 @@
+// Shared rules; colours come from the palette in each theme file.
+@import url("https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap");
+
+body { background: $paper; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+main p, main li { max-width: 66ch; }
+a { text-underline-offset: 0.18em; text-decoration-thickness: 1px; text-decoration-color: $muted; }
+a:hover { text-decoration-color: $ink; }
+
+h1, h2, h3, h4 { text-wrap: balance; letter-spacing: -0.015em; }
+h2 { font-size: 1.45rem; margin-top: 3rem; padding-bottom: 0; border-bottom: none; }
+h3 { font-size: 1.1rem; margin-top: 2rem; }
+.quarto-title .title { font-size: 2.4rem; font-weight: 700; letter-spacing: -0.025em; }
+.quarto-title p.subtitle { color: $muted; font-size: 1.15rem; }
+#title-block-header { margin-bottom: 2rem; }
+
+// Navigation: plain text, a thin rule, an ECG-red marker under the current page
+.navbar { border-bottom: 1px solid $rule; box-shadow: none !important; }
+.navbar-brand .navbar-title { font-weight: 700; letter-spacing: 0.02em; }
+// The badge hangs off the brand container, not the title: .navbar-brand clips
+// its own overflow with an ellipsis, which would eat it on a narrow screen.
+.navbar-brand-container::after {
+  content: "beta"; flex: 0 0 auto; margin-left: 0.2rem; margin-right: 0.5rem; padding: 0.1em 0.4em;
+  border: 1px solid $ecg; color: $ecg; font-family: $font-family-monospace;
+  font-size: 0.62rem; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.5;
+}
+// Bootstrap lets the brand shrink before the links do, which squeezed the site
+// name to an ellipsis once the badge was beside it. On an expanded navbar keep
+// the name whole and let the links take what is left; they already wrap.
+@media (min-width: 1080px) {
+  .navbar-brand-container { flex: 0 0 auto; max-width: none; }
+}
+// Between the navbar expanding (992px) and there being room for everything,
+// the links crowd the brand out. Drop the badge there rather than leave it
+// standing next to an ellipsis.
+@media (min-width: 992px) and (max-width: 1079.98px) {
+  .navbar-brand-container::after { display: none; }
+}
+.navbar .nav-link { color: $muted !important; font-size: 0.95rem; }
+.navbar .nav-link:hover, .navbar .nav-link.active { color: $ink !important; }
+.navbar .nav-link.active { box-shadow: inset 0 -2px 0 $ecg; }
+.dropdown-menu { box-shadow: none; }  // colours: $dropdown-* in _tokens.scss
+
+// Code: plain monospace text, no chips
+code, pre { font-family: $font-family-monospace; }
+code { font-size: 0.88em; padding: 0; background: none; }
+pre { background: $wash; border: none; padding: 1rem 1.1rem; }
+
+// Tables: thin rules, quiet headers, aligned digits, sideways scroll when narrow
+table, .table { font-size: 0.93rem; font-variant-numeric: tabular-nums; }
+.table > :not(caption) > * > * { background: transparent !important; box-shadow: none !important; border-bottom-color: $rule; padding: 0.55rem 0.9rem 0.55rem 0; }
+.table > thead > tr > th { font-weight: 500; color: $muted; font-size: 0.82rem; border-bottom: 1px solid $ink; }
+td code { white-space: nowrap; }
+td:has(> code) code + code { margin-left: 0.15em; }
+.cell-output-display, .table-responsive { overflow-x: auto; }
+
+// Sidebar table of contents
+#TOC .nav-link, #TOC a { color: $muted; }
+#TOC .nav-link.active { color: $ink; }
+
+// Home page ------------------------------------------------------------
+// ECG paper: 1 mm minor grid, 5 mm major grid, behind the opening statement.
+// The grid sits on its own layer so the fade does not touch the text.
+.hero { position: relative; isolation: isolate; margin: 0 0 3.5rem; padding-block: 2.5rem 3rem; }
+.hero::before {
+  content: ""; position: absolute; inset: -6rem -100vw 0 -100vw; z-index: -1;
+  background-image:
+    linear-gradient($ecg-grid-major 1px, transparent 1px),
+    linear-gradient(90deg, $ecg-grid-major 1px, transparent 1px),
+    linear-gradient($ecg-grid 1px, transparent 1px),
+    linear-gradient(90deg, $ecg-grid 1px, transparent 1px);
+  background-size: 40px 40px, 40px 40px, 8px 8px, 8px 8px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 40%, transparent);
+          mask-image: linear-gradient(to bottom, #000 40%, transparent);
+}
+.hero h1 { font-size: clamp(2.2rem, 5.5vw, 3.6rem); font-weight: 700; letter-spacing: -0.035em; line-height: 1.02; margin: 0 0 1.25rem; max-width: 19ch; }
+.hero .lead { font-size: 1.2rem; line-height: 1.5; max-width: 52ch; color: $ink; margin: 0; }
+.hero .funding { font-size: 1rem; line-height: 1.5; max-width: 52ch; color: $ink; margin: 1.25rem 0 0; }
+.kicker { font-family: $font-family-monospace; font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; color: $ecg; margin-bottom: 1.5rem; }
+
+.overview { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; margin: 0 0 3rem; }
+@media (max-width: 720px) { .overview { grid-template-columns: 1fr; } }
+.overview h3 { margin: 0 0 0.4rem; font-size: 1.05rem; }
+.overview h3 a { text-decoration: none; }
+.overview h3 a::after { content: " →"; color: $ecg; }
+.overview p { margin: 0; color: $muted; font-size: 0.97rem; }
+
+.registry-list { display: grid; grid-template-columns: 8rem 1fr; margin: 1rem 0 1.5rem; border-top: 1px solid $rule; max-width: 46rem; }
+.registry-list > div { display: contents; }
+.registry-list span { padding: 0.65rem 0; border-bottom: 1px solid $rule; line-height: 1.6rem; }
+.registry-list .abbr { font-family: $font-family-monospace; font-size: 0.85rem; line-height: 1.6rem; }
+
+.status-list { list-style: none; padding: 0; margin: 1rem 0; max-width: 46rem; border-top: 1px solid $rule; }
+.status-list li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.6rem 0; border-bottom: 1px solid $rule; max-width: none; }
+.status-list .state { color: $muted; white-space: nowrap; font-size: 0.92rem; }
+.status-list .state::before { content: ""; display: inline-block; width: 0.5em; height: 0.5em; border-radius: 50%; margin-right: 0.5em; border: 1px solid $muted; vertical-align: 0.05em; }
+.status-list .state.done::before { background: $ink; border-color: $ink; }
+
+// Outcomes timeline: days 0-60 drawn to scale (left % = day / 60)
+.timeline { margin: 2rem 0 2.5rem; max-width: 46rem; overflow-x: auto; }
+// The bar track must be free to shrink: a fixed minimum wider than the text
+// column put a scrollbar under the figure. Below 640px the name moves above
+// the bar so the bar keeps the full width.
+.tl-row { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); align-items: center; gap: 1rem; min-height: 2.6rem; }
+@media (max-width: 640px) {
+  .tl-row { grid-template-columns: 1fr; gap: 0.2rem; min-height: 0; margin-bottom: 0.5rem; }
+  .tl-row > :empty { display: none; }
+}
+.tl-name { font-weight: 600; font-size: 0.92rem; }
+.tl-bar { position: relative; height: 1.9rem; }
+.tl-band { position: absolute; top: 0; bottom: 0; display: flex; align-items: center; padding-left: 0.5rem; font-size: 0.8rem; white-space: nowrap; overflow: hidden; }
+.tl-band.rikshia { background: $ecg-grid-major; color: $ink; }
+.tl-band.par { background: $wash; border-left: 2px solid $ink; color: $ink; }
+.tl-band.blank { background: repeating-linear-gradient(135deg, $rule 0 3px, transparent 3px 7px); }
+.tl-axis { position: relative; height: 1.8rem; border-top: 1px solid $ink; margin-top: 0.35rem; }
+.tl-tick { position: absolute; top: 0; transform: translateX(-50%); font-family: $font-family-monospace; font-size: 0.74rem; color: $muted; padding-top: 0.35rem; white-space: nowrap; }
+.tl-tick::before { content: ""; position: absolute; top: -0.3rem; left: 50%; height: 0.6rem; border-left: 1px solid $ink; }
+// A tick label is centred on its mark unless that would collide with its
+// neighbour: .start runs rightwards from the mark, .end leftwards.
+.tl-tick.start { transform: none; }
+.tl-tick.start::before { left: 0; }
+.tl-tick.end { transform: translateX(-100%); }
+.tl-tick.end::before { left: calc(100% - 1px); }
+
+// Dataset pipeline flow: stages down a vertical spine, the rule between two
+// stages carries the step that turns one into the next.
+.flow { position: relative; margin: 1.5rem 0 2.75rem; padding-left: 1.5rem; max-width: 46rem; }
+.flow::before { content: ""; position: absolute; left: 0.3rem; top: 1.2rem; bottom: 1.4rem; border-left: 1px solid $rule; }
+.flow-row { position: relative; display: grid; gap: 0.7rem; }
+.flow-row::before { content: ""; position: absolute; left: -1.2rem; top: 1.2rem; width: 0.9rem; border-top: 1px solid $rule; }
+.flow-row.split { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 640px) { .flow-row.split { grid-template-columns: 1fr; } }
+// min-width lets a grid item shrink below its longest word. Quarto keeps inline
+// code on one line (code { white-space: pre }), which pushes the long Parquet
+// file names out of their box, so inside a box they are allowed to wrap.
+.flow-box { border: 1px solid $rule; background: $wash; padding: 0.65rem 0.8rem; min-width: 0; }
+.flow-box code { white-space: normal; overflow-wrap: anywhere; }
+.flow-box.source { background: transparent; border-left: 2px solid $ecg; }
+.flow-box.output { background: transparent; border-color: $ink; }
+.flow-name { display: block; font-weight: 600; font-size: 0.95rem; line-height: 1.35; }
+.flow-note { display: block; color: $muted; font-size: 0.86rem; line-height: 1.45; margin-top: 0.2rem; }
+.flow-step { margin: 0; padding: 0.55rem 0; color: $muted; font-size: 0.85rem; max-width: none; }
+
+// A quiet aside: a caveat the reader should meet before the content it applies to.
+.note { border-left: 2px solid $ecg; background: $wash; padding: 0.75rem 0.95rem; margin: 1.5rem 0 2rem; color: $muted; font-size: 0.9rem; max-width: 46rem; }
+.note p { margin: 0; max-width: none; }
+.note strong { color: $ink; font-weight: 600; }
+
+// Publications: one list per year, title first, quiet metadata
+h2.pub-year-heading { font-family: $font-family-monospace; font-weight: 500; font-size: 1rem; letter-spacing: 0; color: $muted; margin-top: 2.5rem; }
+.pub-list { list-style: none; padding: 0; margin: 0.5rem 0 0; border-top: 1px solid $rule; max-width: 48rem; }
+.pub-list li { display: block; padding: 0.9rem 0; border-bottom: 1px solid $rule; max-width: none; }
+.pub-list p { margin: 0; max-width: none; }
+.pub-title { font-weight: 600; line-height: 1.35; }
+.pub-meta { color: $muted; font-size: 0.92rem; margin-top: 0.25rem !important; }
+.pub-links { font-size: 0.86rem; margin-top: 0.3rem !important; }
+
+// Contributors: name, role, affiliation in aligned columns
+.people-list { list-style: none; padding: 0; margin: 1.5rem 0; border-top: 1px solid $rule; max-width: 48rem; }
+.people-list li { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 11rem) minmax(0, 1fr); gap: 1rem; padding: 0.75rem 0; border-bottom: 1px solid $rule; max-width: none; }
+.person-name { font-weight: 600; }
+.person-role { color: $muted; }
+.person-detail { color: $muted; font-size: 0.92rem; }
+@media (max-width: 640px) { .people-list li { grid-template-columns: 1fr; gap: 0.1rem; } }
+// Not .placeholder: that is a Bootstrap loading-skeleton class and paints a block.
+
+// Footer
+.nav-footer { border-top: 1px solid $rule; font-size: 0.85rem; }
+
+// Key figures and counts per year on the dataset pages
+.key-figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: 1.25rem 2rem; margin: 1.5rem 0 1rem; padding: 1.25rem 0; border-top: 1px solid $rule; border-bottom: 1px solid $rule; }
+.figure-cell { display: flex; flex-direction: column; gap: 0.2rem; }
+.figure-value { font-size: 1.45rem; font-weight: 600; letter-spacing: -0.01em; color: $ink; }
+.figure-label { font-size: 0.85rem; color: $muted; }
+.year-bars { margin: 1rem 0 0.5rem; max-width: min(100%, 35rem); }
+.year-bars svg { width: 100%; height: auto; display: block; }
+.year-bars .bar-1 { fill: $rule; }
+.year-bars .bar-2 { fill: $ecg; }
+.year-bars:not(:has(.bar-2)) .bar-1 { fill: $ecg; }
+.year-bars .axis { fill: $muted; font-family: $font-family-monospace; font-size: 12px; }
+.year-bars figcaption, .counts-note { color: $muted; font-size: 0.85rem; }
+
+// Notice: a rule that differs between datasets
+.notice { border-left: 3px solid $ecg; background: $wash; padding: 0.9rem 1.1rem; margin: 1.5rem 0; max-width: 66ch; }
+.notice p { margin: 0; }
+.notice p + p { margin-top: 0.4rem; }
+.notice-title { font-weight: 600; color: $ink; }

@@ -1,0 +1,56 @@
+raw_field,name,type,unknown_codes,valid_from,label,coding
+LopNr,LopNr,key,,,Pseudonymised person id (SCB),
+sos_sid,procedure_id,key,,,Procedure registration id (Socialstyrelsen),
+sos_mceid,care_chain_id,key,,,Care-chain id (Socialstyrelsen),
+CENTREID,hospital_unit,text,,,Vårdenhet,
+INTERDAT,procedure_date,date,,,Datum för procedur,
+REGTYP,procedure_type,code,,1980-01-01,Procedurtyp,1=Angio | 2=PCI | 3=Angio + PCI
+INDIKATION,indication,code,,1980-01-01,Indikation,1=Stabil angina pectoris | 2=Instabil kranskärlssjukdom | 21=Instabil angina pectoris | 22=NSTEMI | 3=STEMI | 51=STEMI >24h | 4=STEMI/Rescue PCI | 5=ST-höjningsinfarkt/utan pågående ischemi | 52=Riskvärdering efter lyckad trombolys | 161=Hjärtstopp med STEMI | 162=Hjärtstopp utan STEMI | 6=Oklara bröstsmärtor | 9=Vitieutredning | 8=Arytmiutredning | 12=Hjärtsvikt/kardiomyopatiutredning | 15=Kontroll efter hjärttransplantation | 7=Tyst ischemi | 10=Mekanisk komplikation efter hjärtinfarkt | 14=Aortaaneurysm/dissektion | 11=Forskning och utveckling | 13=Misstänkt komplikation Angio/PCI | 16=Hjärtstopp | 17=Misstänkt komplikation vid CABG | 19=Komplettering av tidigare PCI | 18=Cor. ai ej genomförbar | 88=Övrigt
+JOURTID,urgency,code,,1980-01-01,Jourtid,1=Planerad på kontorstid | 2=Akutfall på kontorstid | 3=Akutfall på jourtid | 4=Subakut på kontorstid | 5=Subakut på jourtid
+STAGEDPROCEDURE,staged_procedure,code,9,2013-11-28,Staged procedure,0=Nej | 1=Ja | 9=Okänt
+TRANSFERREDPATIENT,arrived_from,code,,2000-01-01,Patienten kommer närmast från,0=Ambulans från sjukhusets primära upptagningsområde | 1=Ambulans från annat upptagningsområde | 2=Annat sjukhus | 3=Annan vårdenhet inom sjukhuset | 4=Ej registrerande sjukhus
+HEIGHT,height_cm,number,,,Längd (cm),
+WEIGHT,weight_kg,number,,,Vikt (kg),
+SKREATININ,creatinine_umol_l,number,,,S-Kreatinin (mikromol/L),
+TIDINF,prior_mi,code,9,1980-01-01,Tidigare infarkt,0=Nej | 1=Ja | 9=Okänt
+TIDPCI,prior_pci,code,9,1980-01-01,Tidigare PCI,0=Nej | 1=Ja | 9=Okänt
+TIDCABG,prior_cabg,code,9,1980-01-01,Tidigare CABG,0=Nej | 1=Ja | 9=Okänt
+DIABETES,diabetes,code,9,1980-01-01,Diabetes,0=Nej | 1=Ja | 9=Okänt
+DIABETESINSULIN,diabetes_insulin,code,9,1980-01-01,Insulin,0=Nej | 1=Ja | 9=Okänt
+SMOKING_STATUS,smoking,code,9,2009-12-01,Rökning,0=Aldrig rökare | 1=Ex-rökare >1 mån | 2=Rökare | 9=Okänt
+HYPERTON,treated_hypertension,code,9,1980-01-01,Behandlad hypertoni,0=Nej | 1=Ja | 9=Okänt
+HYPERLIP,lipid_lowering,code,9,1980-01-01,Lipidsänkande medel,0=Nej | 1=Ja | 9=Okänt
+PREVIOUS_STROKE,prior_stroke,code,9,2020-06-12,Tidigare stroke,0=Nej | 1=Ja | 9=Okänt
+PAD,peripheral_artery_disease,code,9,2020-06-12,PAD,0=Nej | 1=Ja | 9=Okänt
+CSS,ccs_class,code,9,1980-01-01,Canadian Class,1=I | 2=II | 3=III | 4=IV | 9=Okänd
+KILLIPKLASS,killip_class,code,9,2009-06-05,Killip klass,1=Killip I | 2=Killip II | 3=Killip III | 4=Killip IV | 9=Okänt
+CARD,cardiogenic_shock,code,9,1980-01-01,Kardiogen chock,0=Nej | 1=Ja | 9=Okänt
+MYOKARD,myocardial_injury_marker,code,9,1980-01-01,Myokardskademarkör,0=Nej | 1=Ja | 9=Okänt
+STSEGSANK,st_depression,code,9,1980-01-01,ST-segment sänkning,0=Nej | 1=Ja | 9=Okänt
+PUNKT,access_site,code,,1980-01-01,Punktionställe,1=A femoralis | 2=A radialis | 3=A brachialis | 4=A axillaris | 5=A radialis höger | 6=A radialis vänster | 7=A radialis + A femoralis | 8=A femoralis konverterad från radialis | 9=A radialis konverterad från A femoralis | 10=A ulnaris | 88=Övriga
+FYND,angiographic_findings,code,,1980-01-01,Angiografiska fynd,1=Normalt/Ateromatos | 2=1-kärl ej HS | 3=2-kärl ej HS | 4=3-kärl ej HS | 5=HS + 1-kärl | 6=HS + 2-kärl | 7=HS + 3-kärl | 8=HS | 0=Ej konklusiv undersökning
+CABG,graft_stenosis,code,9,1980-01-01,Stenos/ocklusion i CABG-graft,0=Nej | 1=Ja | 9=Okänt
+STENOS,stenosis_in_treated_segment,code,9,1980-01-01,Stenos/ocklusion i tidigare PCI-behandlat segment,0=Nej | 1=Ja | 9=Okänt
+SCAD,scad,code,,2015-12-17,Spontan kranskärlsdissektion,0=Nej | 1=Ja | 2=Misstänkt
+STRESSKARDIOMYOPATI,takotsubo,code,,2009-06-05,Stresskardiomyopati,0=Nej | 1=Ja | 2=Misstänkt
+PRIMBES,primary_decision,code,,1980-01-01,Primärt beslut,9=Behandlings-PCI ad hoc | 1=Ingen åtgärd | 13=Intrakoronar diagnostik | 12=Multidisciplinär konferens | 2=Fortsatt medicinsk behandling | 3=Fortsatt utredning | 4=Klaffoperation/-intervention | 8=PCI elektiv | 5=CABG | 6=Klaffoperation + CABG | 10=Remitterad till annat centrum | 11=Annat operativt ingrepp | 7=PCI+CABG
+SEKBESLUT,secondary_decision,code,,2006-12-31,Sekundärt beslut,1=Ingen ytterligare åtgärd | 2=Fortsatt PCI vid annat tillfälle | 3=CABG akut | 4=CABG ej akut | 5=Klaffkirurgi + CABG | 6=Klaffkirurgi | 7=Klaffoperation/-intervention | 9=Multidisciplinär konferens | 8=Annat
+SUCCESS,success,code,,1980-01-01,General success,0=Nej | 1=Ja | 2=Endast diagnostik
+KOMPREV,complete_revascularisation,code,9,1980-01-01,Komplett revaskularisering,0=Nej | 1=Ja | 9=Okänt
+ADJPUMP,iabp,code,9,1980-01-01,Aortaballongpump,0=Nej | 1=Ja | 9=Okänt
+ADJKAM,lv_assist,code,9,2007-03-09,Annan vänsterkammarassist,"0=Nej | 1=Ja | 2=Ja, Impella | 3=Ja, ECMO | 4=Ja, övrigt | 9=Okänt"
+ADJTROMB,thrombectomy,code,9,1980-01-01,Trombectomy,0=Nej | 1=Ja | 9=Okänt
+LABNEURO,lab_neurological_complication,code,9,1980-01-01,Neurologisk komplikation Lab,0=Nej | 1=Ja | 9=Okänt
+LABPERF,lab_perforation,code,9,1980-01-01,Perforation Lab,0=Nej | 1=Ja | 9=Okänt
+LABTAMP,lab_tamponade,code,9,1980-01-01,Tamponad Lab,0=Nej | 1=Ja | 9=Okänt
+LABAKUTCABG,lab_emergency_cabg,code,9,1980-01-01,Akut CABG från lab Lab,0=Nej | 1=Ja | 9=Okänt
+LABDODSFALL,lab_death,code,9,1980-01-01,Avliden Lab,0=Nej | 1=Ja | 9=Okänt
+LABPROCEDURDOD,lab_procedure_death,code,9,1980-01-01,Procedurrelaterad död Lab,0=Nej | 1=Ja | 9=Okänt
+AVDBLODNING,ward_any_bleeding,code,9,2008-01-03,Någon form av blödning (Avd),0=Nej | 1=Ja | 9=Okänt
+AVDBLODMAJOR,ward_major_bleeding,code,9,1980-01-01,Blödning Major (Avd),0=Nej | 1=Ja | 9=Okänt
+AVDNEURO,ward_neurological_complication,code,9,1980-01-01,Neurologisk komplikation (Avd),0=Nej | 1=Ja | 9=Okänt
+AVDNJURINSUFF,ward_new_renal_failure,code,9,1980-01-01,Nytillkommen njurinsufficiens Avd,0=Nej | 1=Ja | 9=Okänt
+AVDHJARTINFARKT,ward_myocardial_infarction,code,9,1980-01-01,Hjärtinfarkt (Avd),0=Nej | 1=Ja | 9=Okänt
+AVDDODSFALL,ward_death,code,9,1980-01-01,Avliden (Avd),0=Nej | 1=Ja | 9=Okänt
+AVDPROCEDURDOD,ward_procedure_death,code,9,1980-01-01,Procedurrelaterad död (Avd),0=Nej | 1=Ja | 9=Okänt
+SYMPTOM_ONSET_MISSING,symptom_onset_unknown,code,,2000-01-01,Okänt,

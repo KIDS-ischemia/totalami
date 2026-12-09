@@ -1,0 +1,45 @@
+// Bootstrap/Quarto variables derived from the palette set in each theme file.
+$font-family-sans-serif: "Schibsted Grotesk", "Helvetica Neue", Arial, system-ui, sans-serif;
+$headings-font-family: $font-family-sans-serif;
+$font-family-monospace: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+$font-size-base: 1.0625rem;
+$line-height-base: 1.6;
+$headings-font-weight: 600;
+$headings-line-height: 1.15;
+
+$body-bg: $paper;
+$body-color: $ink;
+$text-muted: $muted;
+$primary: $ink;
+$link-color: $ink;
+$link-decoration: underline;
+$border-color: $rule;
+$border-radius: 0;
+$border-radius-sm: 0;
+$border-radius-lg: 0;
+$box-shadow: none;
+
+// Bootstrap's dropdown hover/active colours are light-mode constants, which
+// leave near-white text on a near-white background in the dark theme.
+$dropdown-bg: $paper;
+$dropdown-border-color: $rule;
+$dropdown-divider-bg: $rule;
+$dropdown-link-color: $muted;
+$dropdown-link-hover-color: $ink;
+$dropdown-link-hover-bg: $wash;
+$dropdown-link-active-color: $ink;
+$dropdown-link-active-bg: $wash;
+
+$navbar-bg: $paper;
+$navbar-fg: $ink;
+$navbar-hl: $ink;
+$footer-bg: $paper;
+$footer-fg: $muted;
+
+$code-color: $ink;
+$code-bg: transparent;
+$table-border-color: $rule;
+$table-bg: transparent;
+$table-striped-bg: transparent;
+$toc-color: $muted;
+$toc-active-border: $ecg;

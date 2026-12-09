@@ -1,0 +1,61 @@
+project:
+  type: website
+  output-dir: _site
+
+website:
+  title: "TOTAL-AMI"
+  description: "TOTAL-AMI, a Swedish research project on acute myocardial infarction: code and documentation for the project's analysis datasets."
+  site-url: "https://kids-ischemia.github.io/totalami/"
+  repo-url: "https://github.com/KIDS-ischemia/totalami"
+  page-navigation: true
+  navbar:
+    left:
+      - text: "Overview"
+        href: index.qmd
+      - text: "Registries"
+        href: registries.qmd
+      - text: "Datasets"
+        menu:
+          - text: "RIKSHIA cohort"
+            href: cohorts/rikshia.qmd
+          - text: "Case–comparator cohort"
+            href: cohorts/case-comparator.qmd
+          - text: "SCAAR procedures and coronary CT"
+            href: cohorts/scaar-procedures.qmd
+          - text: "Care trajectory"
+            href: cohorts/care-trajectory.qmd
+      - text: "Variables"
+        href: variables.qmd
+      - text: "Outcomes"
+        href: outcomes.qmd
+      - text: "Publications (beta)"
+        href: publications.qmd
+      - text: "Contributors"
+        href: contributors.qmd
+      - text: "Using the code"
+        href: using.qmd
+      - text: "Changelog"
+        href: changelog.qmd
+    right:
+      - icon: github
+        href: "https://github.com/KIDS-ischemia/totalami"
+        aria-label: "Source code on GitHub"
+  page-footer:
+    left: "© Christian Reitan and contributors · Text [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · Code [EUPL-1.2](https://joinup.ec.europa.eu/collection/eupl/eupl-text-eupl-12)"
+    center: "Funded by the Swedish Heart-Lung Foundation"
+    right: "Code lists on this site are read from the repository."
+
+format:
+  html:
+    theme:
+      light: [default, theme-light.scss]
+      dark: [default, theme-dark.scss]
+    toc: true
+    toc-depth: 3
+    smooth-scroll: true
+    link-external-newwindow: true
+    respect-user-color-scheme: true
+
+execute:
+  echo: false
+  warning: false

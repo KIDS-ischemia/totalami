@@ -1,0 +1,68 @@
+---
+title: "Outcomes"
+---
+
+```{r}
+source("_common.R")
+```
+
+Outcomes are events after the index date. Each has a date (YYYYMMDD), an event indicator (1 if the date is on or before `CensorDate`) and a time in days from index to the event or to `CensorDate`. `CensorDate` is the earliest of death, first emigration after index, and the administrative end of follow-up (`end_of_followup`, 2024-10-31 in the v4 delivery).
+
+| Outcome | Date | Event | Days | Source |
+|---|---|---|---|---|
+| All-cause death | `DeathDate` | `Death_event` | `FollowUpDays` | DORS `DODSDAT` |
+| Cardiovascular death | `CVDeathDate` | `CVDeath_event` | `FollowUpDays` | DORS underlying cause (`ULORSAK`) in ICD-10 chapter I |
+| New AMI | `AMIDate` | `AMI_event` | `AMI_days` | RIKSHIA days 1–30, then PAR |
+| Stroke | `StrokeDate` | `Stroke_event` | `Stroke_days` | PAR |
+| Heart failure hospitalisation | `HFHospDate` | `HFHosp_event` | `HFHosp_days` | PAR |
+| 3-point MACE | `MACEDate` | `MACE_event` | `MACE_days` | Earliest of CV death, AMI, stroke |
+| MACE or heart failure | `MACEHFDate` | `MACEHF_event` | `MACEHF_days` | 3-point MACE or heart failure hospitalisation |
+
+For death, follow-up ends at the event itself, so `FollowUpDays` (and `FollowUpYears`) is the time for both death outcomes. Incomplete DORS death dates are placed mid-period (`DeathDate_imputed` = 1); a death dated before index is flagged with `DeathBeforeIndex`.
+
+## Timing rules
+
+```{=html}
+<div class="timeline">
+<div class="tl-row"><div class="tl-name">New AMI</div><div class="tl-bar">
+<span class="tl-band rikshia" style="left:0;width:50%">RIKSHIA registration only</span>
+<span class="tl-band par" style="left:50%;width:50%">PAR main diagnosis</span>
+</div></div>
+<div class="tl-row"><div class="tl-name">Stroke, HF</div><div class="tl-bar">
+<span class="tl-band blank" style="left:0;width:11.67%" title="Not counted"></span>
+<span class="tl-band par" style="left:11.67%;width:88.33%">PAR main diagnosis</span>
+</div></div>
+<div class="tl-row"><div></div><div class="tl-axis">
+<span class="tl-tick start" style="left:0">index</span>
+<span class="tl-tick start" style="left:11.67%">day 7</span>
+<span class="tl-tick" style="left:50%">day 30</span>
+<span class="tl-tick end" style="left:100%">day 60 …</span>
+</div></div>
+</div>
+```
+
+**New AMI**
+
+- **Days 1–30:** a new RIKSHIA registration with an AMI code (I21 or I22 in any discharge diagnosis) that starts after the index stay has ended, where the patient was not transferred from another hospital or unit.
+- **From day 31:** an inpatient stay in the Patient Register with main diagnosis I21 or I22 that starts after the index stay has ended.
+
+**Stroke and heart failure:** an inpatient stay in the Patient Register with the main diagnosis, starting more than 7 days after index (hatched above) and after the index stay has ended.
+
+**The index stay** is the whole hospital stay around the index registration: a RIKSHIA registration or Patient Register inpatient stay that starts on or before the day the previous one ended belongs to it, so transfers between hospitals and wards are one stay. If the end of the index stay is not known (a discharge date is missing or before admission), no new AMI is counted in days 1–30 and `IndexStayEndUnknown` is 1; leave those rows out of analyses of the first 30 days.
+
+The reasons for each rule, and checks on the delivered data, are in [`docs/development_decisions.md`](https://github.com/KIDS-ischemia/totalami/blob/main/docs/development_decisions.md).
+
+## Definitions
+
+```{r}
+out <- resource("outcomes")
+md_table(data.frame(
+  Variable = paste0("`", out$column_name, "`"),
+  `Main diagnosis (PAR)` = chips(out$pattern),
+  `PAR counts after day` = out$blanking_days,
+  `RIKSHIA counts on days` = ifelse(out$rikshia_window_days > 0, paste0("1–", out$rikshia_window_days), "–"),
+  check.names = FALSE
+))
+```
+
+ICD-8 and ICD-9 codes cover follow-up before 1997. Subarachnoid haemorrhage and TIA are not counted as stroke. A new RIKSHIA registration counts when one of its raw discharge diagnoses (`DIAG1`–`DIAG31`) is an AMI code.

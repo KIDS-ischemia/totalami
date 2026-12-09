@@ -1,0 +1,60 @@
+# Citation metadata for the TOTAL-AMI code. GitHub reads this file and shows
+# "Cite this repository" on the repository page.
+# When citing a specific analysis, also give the release tag or commit used.
+cff-version: 1.2.0
+message: >-
+  If you use this code, please cite it as below and state the release tag or
+  commit that was used.
+title: "TOTAL-AMI: code for the research project's analysis datasets"
+type: software
+authors:
+  - given-names: Christian
+    family-names: Reitan
+    affiliation: Karolinska Institutet
+  - given-names: Tomas
+    family-names: Jernberg
+    affiliation: Karolinska Institutet
+  - given-names: Bertil
+    family-names: Lindahl
+    affiliation: Uppsala University
+  - given-names: Emil
+    family-names: Hagström
+    affiliation: Uppsala University
+  - given-names: David
+    family-names: Erlinge
+    affiliation: Lund University
+  - given-names: Moman
+    family-names: Mohammad
+    affiliation: Lund University
+  - given-names: Elmir
+    family-names: Omerovic
+    affiliation: University of Gothenburg
+  - given-names: Mattias
+    family-names: Brunström
+    affiliation: Umeå University
+  - given-names: Joakim
+    family-names: Alfredsson
+    affiliation: Linköping University
+  - given-names: Ole
+    family-names: Fröbert
+    affiliation: Örebro University
+  - given-names: Robin
+    family-names: Hofmann
+    affiliation: Karolinska Institutet
+abstract: >-
+  R and DuckDB code that builds the analysis datasets of TOTAL-AMI, a Swedish
+  research project on acute myocardial infarction, from the project's registry
+  delivery (SWEDEHEART, the National Board of Health and Welfare and
+  Statistics Sweden). No data are included; the code is published so that the
+  project's methods can be read, checked and reused. TOTAL-AMI is funded by
+  the Swedish Heart-Lung Foundation (Hjärt-Lungfonden).
+license: EUPL-1.2
+version: "4.7"
+date-released: "2026-12-15"
+repository-code: "https://github.com/KIDS-ischemia/totalami"
+url: "https://kids-ischemia.github.io/totalami/"
+keywords:
+  - myocardial infarction
+  - registry
+  - SWEDEHEART
+  - epidemiology

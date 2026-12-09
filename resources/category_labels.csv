@@ -1,0 +1,30 @@
+variable,code,label
+Birth_region,1,Sweden
+Birth_region,2,Nordic countries except Sweden
+Birth_region,3,Rest of Europe
+Birth_region,4,Outside Europe
+Birth_country_group,1,Sweden
+Birth_country_group,2,Nordic countries except Sweden
+Birth_country_group,3,EU except Nordic countries
+Birth_country_group,4,Europe except EU and Nordic countries
+Birth_country_group,5,Former Soviet Union
+Birth_country_group,6,Africa
+Birth_country_group,7,Asia
+Birth_country_group,8,North America
+Birth_country_group,9,South America
+Birth_country_group,10,Oceania
+Birth_country_group,11,Stateless
+Civil_cat,1,Married or registered partner
+Civil_cat,2,Unmarried
+Civil_cat,3,Divorced
+Civil_cat,4,Widowed
+Education_level,1,Compulsory less than 9 years
+Education_level,2,Compulsory 9 years
+Education_level,3,Upper secondary at most 2 years
+Education_level,4,Upper secondary 3 years
+Education_level,5,Post-secondary less than 3 years
+Education_level,6,Post-secondary 3 years or more
+Education_level,7,Doctoral
+Education_3cat,1,Compulsory
+Education_3cat,2,Upper secondary
+Education_3cat,3,Post-secondary

@@ -1,0 +1,14 @@
+/*-- scss:defaults --*/
+$ink: #121417;
+$muted: #5F6670;
+$rule: #E4E6EA;
+$paper: #FFFFFF;
+$wash: #F6F7F8;
+$ecg: #D8352A;
+$ecg-grid: rgba(216, 53, 42, 0.10);
+$ecg-grid-major: rgba(216, 53, 42, 0.20);
+
+@import "tokens";
+
+/*-- scss:rules --*/
+@import "rules";

@@ -1,0 +1,78 @@
+---
+pagetitle: "TOTAL-AMI"
+toc: false
+---
+
+```{=html}
+<div class="hero">
+<p class="kicker">Research project · acute myocardial infarction</p>
+<h1>TOTAL-AMI</h1>
+<p class="lead">TOTAL-AMI is a Swedish research project on acute myocardial infarction. Its studies use the SWEDEHEART coronary care and coronary intervention registries linked to the national patient, prescribed drug, cause of death and population registers. This site documents how the project builds its analysis datasets: what each variable means, which raw field it comes from and which rules were applied.</p>
+<p class="funding"><strong>Funding.</strong> TOTAL-AMI is funded by the <a href="https://www.hjart-lungfonden.se">Swedish Heart-Lung Foundation</a> (Hjärt-Lungfonden).</p>
+</div>
+```
+
+```{=html}
+<div class="overview">
+<div>
+<h3><a href="cohorts/rikshia.html">Datasets</a></h3>
+<p>Every RIKSHIA registration, a matched cohort with up to five population comparators per case, cleaned SCAAR tables, and each person's care events in order.</p>
+</div>
+<div>
+<h3><a href="variables.html">Variables</a></h3>
+<p>Comorbidities, Charlson index and dispensed drugs measured before each index date, SCAAR procedures and delays during the index stay, and background data from Statistics Sweden.</p>
+</div>
+<div>
+<h3><a href="outcomes.html">Outcomes</a></h3>
+<p>Death, cardiovascular death, new infarction, stroke, heart failure and MACE, censored at death, emigration or the end of follow-up on 31 October 2024.</p>
+</div>
+</div>
+```
+
+## About this site
+
+TOTAL-AMI is a research project, not a data provider. The registry data are held by the project under its ethical approval and are used only in the project's own studies; the project does not share data, run analyses for others or offer database services. The code and the documentation are published so that the methods behind TOTAL-AMI studies can be read, checked and reused. Researchers who need Swedish registry data for their own work apply to the registry holders.
+
+## Registries
+
+```{=html}
+<div class="registry-list">
+<div><span class="abbr">RIKSHIA</span><span>SWEDEHEART coronary care registry: every coronary care registration</span></div>
+<div><span class="abbr">SCAAR</span><span>SWEDEHEART angiography, PCI and coronary CT registry</span></div>
+<div><span class="abbr">PAR</span><span>National Patient Register: diagnoses and procedures</span></div>
+<div><span class="abbr">LMR</span><span>Prescribed Drug Register, from July 2005</span></div>
+<div><span class="abbr">DORS</span><span>Cause of Death Register</span></div>
+<div><span class="abbr">RTB, LISA</span><span>Population and income registers, Statistics Sweden</span></div>
+<div><span class="abbr">SCB files</span><span>Case–comparator matching, background flags and emigration dates</span></div>
+</div>
+```
+
+All registries are linked on the pseudonymised identifier `LopNr`. No individual-level data are part of this site or the code. [More about the registries](registries.qmd).
+
+## Status
+
+Code version 4.7, the first public release. Changes: [Changelog](changelog.qmd).
+
+```{=html}
+<ul class="status-list">
+<li><span>Death, cardiovascular death, emigration censoring</span><span class="state done">In place</span></li>
+<li><span>Comorbidity flags (earlier TOTAL-AMI definitions) and Charlson index</span><span class="state done">In place</span></li>
+<li><span>Dispensed drugs, including combination products</span><span class="state done">In place</span></li>
+<li><span>Index AMI from the raw discharge diagnoses</span><span class="state done">In place</span></li>
+<li><span>SCAAR angiography/PCI and coronary CT tables, treatment delays</span><span class="state done">In place</span></li>
+<li><span>Care events and registry presence per person</span><span class="state done">In place</span></li>
+<li><span>Every code list checked against the delivery's code masking</span><span class="state done">In place</span></li>
+<li><span>Diabetes and hypertension composites</span><span class="state">Provisional</span></li>
+<li><span>New infarction, stroke, heart failure, MACE</span><span class="state">Provisional</span></li>
+<li><span>Prior coronary event flags (KVÅ code ranges)</span><span class="state">Provisional</span></li>
+<li><span>Agreed TOTAL-AMI ATC code lists</span><span class="state">Not started</span></li>
+<li><span>SWEDEHEART subregistries beyond SCAAR</span><span class="state">Not started</span></li>
+<li><span>Swedish Pacemaker and ICD Register</span><span class="state">Not started</span></li>
+</ul>
+```
+
+Every dataset has been built from the current delivery. *Provisional* means the definition itself is still a proposal or has an open question, not that the code is missing: each one is implemented and tested on synthetic registries. The open questions, and the checks run on the delivered data, are recorded in [`docs/development_decisions.md`](https://github.com/KIDS-ischemia/totalami/blob/main/docs/development_decisions.md).
+
+## Contact
+
+Christian Reitan, PhD, maintainer. Professor Tomas Jernberg, project owner. Both at Karolinska Institutet. The full steering group is listed under [Contributors](contributors.qmd).

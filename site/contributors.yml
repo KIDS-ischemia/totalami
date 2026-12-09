@@ -1,0 +1,29 @@
+# TOTAL-AMI steering group, shown on the Contributors page in this order.
+# Fields: name, affiliation, role (project owner and maintainer only),
+# orcid (optional, e.g. "0000-0000-0000-0000").
+# Names only: no e-mail addresses on the public site.
+
+- name: "Tomas Jernberg"
+  role: "Project owner"
+  affiliation: "Karolinska Institutet"
+- name: "Christian Reitan"
+  role: "Database maintainer"
+  affiliation: "Karolinska Institutet"
+- name: "Bertil Lindahl"
+  affiliation: "Uppsala University"
+- name: "Emil Hagström"
+  affiliation: "Uppsala University"
+- name: "David Erlinge"
+  affiliation: "Lund University"
+- name: "Moman Mohammad"
+  affiliation: "Lund University"
+- name: "Elmir Omerovic"
+  affiliation: "University of Gothenburg"
+- name: "Mattias Brunström"
+  affiliation: "Umeå University"
+- name: "Joakim Alfredsson"
+  affiliation: "Linköping University"
+- name: "Ole Fröbert"
+  affiliation: "Örebro University"
+- name: "Robin Hofmann"
+  affiliation: "Karolinska Institutet"

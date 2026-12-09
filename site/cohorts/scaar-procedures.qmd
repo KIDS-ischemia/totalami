@@ -1,0 +1,35 @@
+---
+title: "SCAAR procedures and coronary CT"
+---
+
+```{r}
+source("../_common.R")
+```
+
+## At a glance
+
+```{r}
+#| output: asis
+s <- dataset_summary()
+sc <- s$scaar
+key_figures(list(
+  "procedures" = fmt_count(sc$procedures),
+  "persons" = fmt_count(sc$persons),
+  "angiography only" = fmt_count(sc$angiography_only),
+  "angiography and PCI" = fmt_count(sc$angiography_and_pci),
+  "procedure years" = paste(sc$years, collapse = "–")
+))
+key_figures(list(
+  "coronary CT examinations" = fmt_count(sc$ct_examinations),
+  "persons with a coronary CT" = fmt_count(sc$ct_persons),
+  "CT years" = paste(sc$ct_years, collapse = "–")
+))
+cat(sprintf('<p class="counts-note">%s.</p>', counts_note(s)))
+```
+
+```{r}
+#| output: asis
+include_doc("scaar_procedures.md")
+```
+
+The field-by-field codebooks are on the [Variables](../variables.qmd#scaar-procedure-table) page.

@@ -1,0 +1,107 @@
+code_system,from,to,match,level,precedence,source
+icd10,B20,B24,range,3,1,SoS 29065_2020: ICD-10 to 3 characters
+icd10,C00,C97,range,3,1,SoS 29065_2020: ICD-10 to 3 characters
+icd10,G30,G31,range,3,1,SoS 29065_2020: ICD-10 to 3 characters
+icd10,J00,J99,range,3,1,SoS 29065_2020: ICD-10 to 3 characters
+icd10,L40,L40,range,3,1,SoS 29065_2020: ICD-10 to 3 characters
+icd10,M00,M04,range,3,1,SoS 29065_2020: ICD-10 to 3 characters
+icd10,M10,M30,range,3,1,SoS 29065_2020: ICD-10 to 3 characters
+icd10,M36,M99,range,3,1,SoS 29065_2020: ICD-10 to 3 characters
+icd10,N00,N29,range,3,1,SoS 29065_2020: ICD-10 to 3 characters
+icd10,S52,S52,range,3,1,SoS 29065_2020: ICD-10 to 3 characters
+icd10,S72,S72,range,3,1,SoS 29065_2020: ICD-10 to 3 characters
+icd10,B34,B34,range,full,1,SoS 29065_2020: ICD-10 in full
+icd10,D45,D89,range,full,1,SoS 29065_2020: ICD-10 in full
+icd10,E10,E14,range,full,1,SoS 29065_2020: ICD-10 in full
+icd10,E78,E78,range,full,1,SoS 29065_2020: ICD-10 in full
+icd10,F10,F41,range,full,1,SoS 29065_2020: ICD-10 in full
+icd10,F90,F90,range,full,1,SoS 29065_2020: ICD-10 in full
+icd10,H35,H35,range,full,1,SoS 29065_2020: ICD-10 in full
+icd10,H43,H43,range,full,1,SoS 29065_2020: ICD-10 in full
+icd10,H45,H45,range,full,1,SoS 29065_2020: ICD-10 in full
+icd10,H92,H92,range,full,1,SoS 29065_2020: ICD-10 in full
+icd10,I00,I99,range,full,1,SoS 29065_2020: ICD-10 in full
+icd10,K22,K92,range,full,1,SoS 29065_2020: ICD-10 in full
+icd10,M05,M09,range,full,1,SoS 29065_2020: ICD-10 in full
+icd10,M31,M35,range,full,1,SoS 29065_2020: ICD-10 in full
+icd10,N42,N42,range,full,1,SoS 29065_2020: ICD-10 in full
+icd10,N50,N50,range,full,1,SoS 29065_2020: ICD-10 in full
+icd10,N93,N95,range,full,1,SoS 29065_2020: ICD-10 in full
+icd10,N99,N99,range,full,1,SoS 29065_2020: ICD-10 in full
+icd10,O08,O08,range,full,1,SoS 29065_2020: ICD-10 in full
+icd10,O10,O10,range,full,1,SoS 29065_2020: ICD-10 in full
+icd10,O90,O90,range,full,1,SoS 29065_2020: ICD-10 in full
+icd10,P96,P96,range,full,1,SoS 29065_2020: ICD-10 in full
+icd10,Q61,Q61,range,full,1,SoS 29065_2020: ICD-10 in full
+icd10,R00,R09,range,full,1,SoS 29065_2020: ICD-10 in full
+icd10,R21,R21,range,full,1,SoS 29065_2020: ICD-10 in full
+icd10,R31,R31,range,full,1,SoS 29065_2020: ICD-10 in full
+icd10,T81,T81,range,full,1,SoS 29065_2020: ICD-10 in full
+icd10,U04,U04,range,full,1,SoS 29065_2020: ICD-10 in full
+icd10,U07,U07,range,full,1,SoS 29065_2020: ICD-10 in full
+icd10,U98,U98,range,full,1,SoS 29065_2020: ICD-10 in full
+icd10,Z49,Z49,range,full,1,SoS 29065_2020: ICD-10 in full
+icd10,Z94,Z94,range,full,1,SoS 29065_2020: ICD-10 in full
+icd10,Z99,Z99,range,full,1,SoS 29065_2020: ICD-10 in full
+icd9,140,208,range,full,1,SoS 29065_2020: ICD-9/ICD-8 in full
+icd9,230,234,range,full,1,SoS 29065_2020: ICD-9/ICD-8 in full
+icd9,250,250,range,full,1,SoS 29065_2020: ICD-9/ICD-8 in full
+icd9,272,272,range,full,1,SoS 29065_2020: ICD-9/ICD-8 in full
+icd9,274,274,range,full,1,SoS 29065_2020: ICD-9/ICD-8 in full
+icd9,279,279,range,full,1,SoS 29065_2020: ICD-9/ICD-8 in full
+icd9,280,289,range,full,1,SoS 29065_2020: ICD-9/ICD-8 in full
+icd9,290,290,range,full,1,SoS 29065_2020: ICD-9/ICD-8 in full
+icd9,292,300,range,full,1,SoS 29065_2020: ICD-9/ICD-8 in full
+icd9,390,398,range,full,1,SoS 29065_2020: ICD-9/ICD-8 in full
+icd9,401,405,range,full,1,SoS 29065_2020: ICD-9/ICD-8 in full
+icd9,410,436,range,full,1,SoS 29065_2020: ICD-9/ICD-8 in full
+icd9,440,443,range,full,1,SoS 29065_2020: ICD-9/ICD-8 in full
+icd9,456,456,range,full,1,SoS 29065_2020: ICD-9/ICD-8 in full
+icd9,459,459,range,full,1,SoS 29065_2020: ICD-9/ICD-8 in full
+icd9,490,519,range,full,1,SoS 29065_2020: ICD-9/ICD-8 in full
+icd9,530,534,range,full,1,SoS 29065_2020: ICD-9/ICD-8 in full
+icd9,555,558,range,full,1,SoS 29065_2020: ICD-9/ICD-8 in full
+icd9,569,569,range,full,1,SoS 29065_2020: ICD-9/ICD-8 in full
+icd9,570,573,range,full,1,SoS 29065_2020: ICD-9/ICD-8 in full
+icd9,578,578,range,full,1,SoS 29065_2020: ICD-9/ICD-8 in full
+icd9,580,599,range,full,1,SoS 29065_2020: ICD-9/ICD-8 in full
+icd9,602,602,range,full,1,SoS 29065_2020: ICD-9/ICD-8 in full
+icd9,627,627,range,full,1,SoS 29065_2020: ICD-9/ICD-8 in full
+icd9,646,646,range,full,1,SoS 29065_2020: ICD-9/ICD-8 in full
+icd9,696,696,range,full,1,SoS 29065_2020: ICD-9/ICD-8 in full
+icd9,710,714,range,full,1,SoS 29065_2020: ICD-9/ICD-8 in full
+icd9,753,753,range,full,1,SoS 29065_2020: ICD-9/ICD-8 in full
+icd9,780,789,range,full,1,SoS 29065_2020: ICD-9/ICD-8 in full
+icd9,985,985,range,full,1,SoS 29065_2020: ICD-9/ICD-8 in full
+icd9,998,998,range,full,1,SoS 29065_2020: ICD-9/ICD-8 in full
+atc,A,Z,range,full,1,Data check 2026-10-09: LMR (ut_r_lmed_42340_2024) is not masked; SoS 29065_2020 rules do not apply
+kva,F,F,prefix,full,1,SoS 29065_2020: KVA in full
+kva,AF,AF,prefix,full,1,SoS 29065_2020: KVA in full
+kva,DR012,DR020,range,full,1,SoS 29065_2020: KVA in full
+kva,DR055,DR061,range,full,1,SoS 29065_2020: KVA in full
+kva,JMA00,JMA00,range,full,1,SoS 29065_2020: KVA in full
+kva,JMA10,JMA10,range,full,1,SoS 29065_2020: KVA in full
+kva,JMA11,JMA11,range,full,1,SoS 29065_2020: KVA in full
+kva,JMA29,JMA29,range,full,1,SoS 29065_2020: KVA in full
+kva,KAS10,KAS10,range,full,1,SoS 29065_2020: KVA in full
+kva,KAS20,KAS20,range,full,1,SoS 29065_2020: KVA in full
+kop,V9253,V9253,range,full,1,SoS 29065_2020: KOP in full
+kop,V9200,V9200,range,full,1,SoS 29065_2020: KOP in full
+kop,V9211,V9211,range,full,1,SoS 29065_2020: KOP in full
+kop,V9212,V9212,range,full,1,SoS 29065_2020: KOP in full
+kop,V9531,V9531,range,full,1,SoS 29065_2020: KOP in full
+kop,V9532,V9532,range,full,1,SoS 29065_2020: KOP in full
+kop,3065,3065,range,full,1,SoS 29065_2020: KOP in full
+kop,3066,3066,range,full,1,SoS 29065_2020: KOP in full
+kop,3068,3068,range,full,1,SoS 29065_2020: KOP in full
+kop,3092,3092,range,full,1,SoS 29065_2020: KOP in full
+kop,3105,3105,range,full,1,SoS 29065_2020: KOP in full
+kop,3127,3127,range,full,1,SoS 29065_2020: KOP in full
+kop,3158,3158,range,full,1,SoS 29065_2020: KOP in full
+kop,3080,3080,range,full,1,SoS 29065_2020: KOP in full
+kop,9253,9253,range,full,1,SoS 29065_2020: KOP in full
+kop,9200,9200,range,full,1,SoS 29065_2020: KOP in full
+kop,9211,9211,range,full,1,SoS 29065_2020: KOP in full
+kop,9212,9212,range,full,1,SoS 29065_2020: KOP in full
+kop,9531,9531,range,full,1,SoS 29065_2020: KOP in full
+kop,9532,9532,range,full,1,SoS 29065_2020: KOP in full

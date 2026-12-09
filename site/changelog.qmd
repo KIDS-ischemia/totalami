@@ -1,0 +1,12 @@
+---
+title: "Changelog"
+toc: false
+---
+
+```{r}
+#| output: asis
+source("_common.R")
+lines <- readLines(file.path(project_root(), "CHANGELOG.md"), warn = FALSE)
+if (length(lines) && grepl("^# ", lines[1])) lines <- lines[-1]
+cat(lines, sep = "\n")
+```

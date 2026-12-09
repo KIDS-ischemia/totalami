@@ -1,0 +1,45 @@
+---
+title: "Possible TOTAL-AMI publications"
+---
+
+```{r}
+pubs <- yaml::read_yaml("publications.yml")
+years <- vapply(pubs, function(p) as.integer(p$year), integer(1))
+verified <- vapply(pubs, function(p) isTRUE(p$verified), logical(1))
+
+esc <- htmltools::htmlEscape
+short_authors <- function(authors) {
+  names <- strsplit(authors, ", ", fixed = TRUE)[[1]]
+  if (length(names) > 6) paste0(paste(names[1:6], collapse = ", "), ", et al.") else paste0(authors, ".")
+}
+entry <- function(p) {
+  links <- c(
+    if (nzchar(p$doi)) sprintf('<a href="https://doi.org/%s">DOI</a>', p$doi),
+    sprintf('<a href="https://pubmed.ncbi.nlm.nih.gov/%s/">PubMed</a>', p$pmid),
+    if (!is.null(p$code)) sprintf('<a href="%s">Analysis code</a>', p$code)
+  )
+  citation <- if (nzchar(p$citation)) paste0(";", esc(p$citation)) else ""
+  sprintf(
+    '<li><p class="pub-title">%s</p><p class="pub-meta">%s <em>%s</em> %s%s.</p><p class="pub-links">%s</p></li>',
+    esc(p$title), esc(short_authors(p$authors)), esc(p$journal), p$year, citation,
+    paste(links, collapse = " · ")
+  )
+}
+```
+
+Peer-reviewed papers that may be based on TOTAL-AMI: its linked registry data and the TOTAL-AMI biobank. `r length(pubs)` papers, `r min(years)`–`r max(years)`.
+
+:::{.note}
+**This list is preliminary (beta).** It was put together automatically from a PubMed search, and `r sum(!verified)` of the `r length(pubs)` entries have not yet been checked by anyone on the project, so inclusion here does not mean that a paper used TOTAL-AMI. It may name a paper that does not belong here, miss one that does, or carry a wrong detail. Registry descriptions, annual reports, audits, letters and international pooled cohorts were left out on purpose.
+:::
+
+```{r}
+#| output: asis
+for (year in sort(unique(years), decreasing = TRUE)) {
+  in_year <- pubs[years == year]
+  cat(sprintf('\n## %d {#y%d .pub-year-heading}\n\n', year, year))
+  cat('```{=html}\n<ol class="pub-list">\n', paste(vapply(in_year, entry, character(1)), collapse = "\n"), '\n</ol>\n```\n', sep = "")
+}
+```
+
+Is a paper missing, or listed by mistake? Edit [`site/publications.yml`](https://github.com/KIDS-ischemia/totalami/blob/main/site/publications.yml), where each entry carries a `verified` flag, or open an issue.
